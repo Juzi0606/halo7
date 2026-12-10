@@ -1,0 +1,236 @@
+[
+  {
+    "id": "weiyuan",
+    "year": 2026,
+    "titleZh": "未宛｜新年禮2027",
+    "titleEn": "Weiwan New Year Gift 2027",
+    "workTypesZh": "禮品設計／包裝設計／插畫設計",
+    "workTypesEn": "Gift design / Packaging design / Illustration",
+    "cover": "images/01.png",
+    "figureLayout": "pair",
+    "homeTitleOrder": "zh-en",
+    "images": [
+      "images/01.png",
+      "images/02.png",
+      "images/03.png",
+      "images/04.png"
+    ]
+  },
+  {
+    "id": "kuro-lane",
+    "year": 2026,
+    "titleZh": "Kuro Lane Gallery Café",
+    "titleEn": "Kuro Lane Gallery Café",
+    "workTypesZh": "品牌設計／空間設計／包裝設計",
+    "workTypesEn": "Brand design / Spatial design / Packaging design",
+    "cover": "cover.webp",
+    "presentation": {
+      "hero": "prints/01.webp",
+      "completes": [
+        "prints/02.webp",
+        "prints/03.webp",
+        "prints/04.webp",
+        "prints/05.webp",
+        "prints/06.webp",
+        "prints/07.webp",
+        "prints/08.webp"
+      ],
+      "details": [
+        "details/01.webp",
+        "details/02.webp"
+      ],
+      "style": "photobook-print-object"
+    },
+    "figureLayout": null,
+    "homeTitleOrder": null,
+    "prints": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp"
+    ],
+    "detailFiles": [
+      "01.webp",
+      "02.webp"
+    ]
+  },
+  {
+    "id": "white-field",
+    "year": 2026,
+    "titleZh": "白場",
+    "titleEn": "WHITE FIELD",
+    "workTypesZh": "海報設計／人物攝影視覺",
+    "workTypesEn": "Poster design / Portrait visual",
+    "cover": "cover.webp",
+    "presentation": {
+      "hero": "prints/01.webp",
+      "completes": [
+        "prints/02.webp",
+        "prints/03.webp",
+        "prints/04.webp",
+        "prints/05.webp",
+        "prints/06.webp"
+      ],
+      "details": [
+        "details/01.webp",
+        "details/02.webp"
+      ],
+      "style": "photobook-print-object"
+    },
+    "figureLayout": null,
+    "homeTitleOrder": null,
+    "prints": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp"
+    ],
+    "detailFiles": [
+      "01.webp",
+      "02.webp"
+    ]
+  },
+  {
+    "id": "shape-of-quietness",
+    "year": 2026,
+    "titleZh": "靜物有形",
+    "titleEn": "The Shape of Quietness",
+    "workTypesZh": "展覽設計／海報設計／視覺識別",
+    "workTypesEn": "Exhibition design / Poster design / Visual identity",
+    "cover": "cover.webp",
+    "presentation": {
+      "hero": "prints/01.webp",
+      "completes": [
+        "prints/02.webp",
+        "prints/03.webp",
+        "prints/04.webp",
+        "prints/05.webp",
+        "prints/06.webp",
+        "prints/07.webp",
+        "prints/08.webp",
+        "prints/09.webp",
+        "prints/10.webp"
+      ],
+      "details": [
+        "details/01.webp",
+        "details/02.webp"
+      ],
+      "style": "photobook-print-object"
+    },
+    "figureLayout": null,
+    "homeTitleOrder": null,
+    "dateRangeZh": "2026.05.08–06.07",
+    "dateRangeEn": "2026.05.08–06.07",
+    "prints": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp",
+      "10.webp"
+    ],
+    "detailFiles": [
+      "01.webp",
+      "02.webp"
+    ]
+  },
+  {
+    "id": "split-mind",
+    "year": 2026,
+    "titleZh": "左右腦互搏",
+    "titleEn": "Split Mind",
+    "workTypesZh": "角色 IP／海報設計／周邊設計",
+    "workTypesEn": "Character IP / Poster design / Merchandise design",
+    "cover": "cover.webp",
+    "presentation": {
+      "hero": "prints/01.webp",
+      "completes": [
+        "prints/02.webp",
+        "prints/03.webp",
+        "prints/04.webp"
+      ],
+      "details": [
+        "details/01.webp",
+        "details/02.webp"
+      ],
+      "style": "photobook-print-object"
+    },
+    "figureLayout": null,
+    "homeTitleOrder": null,
+    "prints": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp"
+    ],
+    "detailFiles": [
+      "01.webp",
+      "02.webp"
+    ]
+  },
+  {
+    "id": "issue-02",
+    "year": 2026,
+    "titleZh": "活系統・新概念｜作為結構的字體思考",
+    "titleEn": "Live System Neo Concepts: Type Thinking as Structure",
+    "workTypesZh": "字體設計／海報設計",
+    "workTypesEn": "Type design / Poster design",
+    "cover": "cover.webp",
+    "presentation": {
+      "hero": "prints/01.webp",
+      "completes": [
+        "prints/02.webp",
+        "prints/03.webp",
+        "prints/04.webp",
+        "prints/05.webp",
+        "prints/06.webp",
+        "prints/07.webp"
+      ],
+      "details": [
+        "details/01.webp",
+        "details/02.webp"
+      ],
+      "style": "photobook-print-object"
+    },
+    "figureLayout": null,
+    "homeTitleOrder": null,
+    "prints": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp"
+    ],
+    "detailFiles": [
+      "01.webp",
+      "02.webp"
+    ]
+  },
+  {
+    "id": "back-to-mothers-house",
+    "year": 2026,
+    "titleZh": "「回娘家」",
+    "titleEn": "Back to My Mother's House",
+    "workTypesZh": "冊頁設計",
+    "workTypesEn": "Brochure design",
+    "cover": "images/01.png",
+    "figureLayout": "full",
+    "homeTitleOrder": "en-zh",
+    "images": [
+      "images/01.png",
+      "images/02.png"
+    ]
+  }
+]

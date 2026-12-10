@@ -1,0 +1,42 @@
+{
+  "id": "kuro-lane",
+  "year": 2026,
+  "titleZh": "Kuro Lane Gallery Café",
+  "titleEn": "Kuro Lane Gallery Café",
+  "workTypesZh": "品牌設計／空間設計／包裝設計",
+  "workTypesEn": "Brand design / Spatial design / Packaging design",
+  "cover": "cover.webp",
+  "presentation": {
+    "hero": "prints/01.webp",
+    "completes": [
+      "prints/02.webp",
+      "prints/03.webp",
+      "prints/04.webp",
+      "prints/05.webp",
+      "prints/06.webp",
+      "prints/07.webp",
+      "prints/08.webp"
+    ],
+    "details": [
+      "details/01.webp",
+      "details/02.webp"
+    ],
+    "style": "photobook-print-object"
+  },
+  "figureLayout": null,
+  "homeTitleOrder": null,
+  "prints": [
+    "01.webp",
+    "02.webp",
+    "03.webp",
+    "04.webp",
+    "05.webp",
+    "06.webp",
+    "07.webp",
+    "08.webp"
+  ],
+  "detailFiles": [
+    "01.webp",
+    "02.webp"
+  ]
+}

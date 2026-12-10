@@ -1,0 +1,29 @@
+{
+  "id": "shape-of-quietness",
+  "year": 2026,
+  "titleZh": "靜物有形",
+  "titleEn": "The Shape of Quietness",
+  "workTypesZh": "展覽設計／海報設計／視覺識別",
+  "workTypesEn": "Exhibition design / Poster design / Visual identity",
+  "cover": "cover.webp",
+  "presentation": {
+    "hero": "prints/01.webp",
+    "completes": [],
+    "details": [
+      "details/01.webp",
+      "details/02.webp"
+    ],
+    "style": "photobook-print-object"
+  },
+  "figureLayout": null,
+  "homeTitleOrder": null,
+  "dateRangeZh": "2026.05.08–06.07",
+  "dateRangeEn": "2026.05.08–06.07",
+  "prints": [
+    "01.webp"
+  ],
+  "detailFiles": [
+    "01.webp",
+    "02.webp"
+  ]
+}

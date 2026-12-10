@@ -1,0 +1,38 @@
+{
+  "id": "white-field",
+  "year": 2026,
+  "titleZh": "白場",
+  "titleEn": "WHITE FIELD",
+  "workTypesZh": "海報設計／人物攝影視覺",
+  "workTypesEn": "Poster design / Portrait visual",
+  "cover": "cover.webp",
+  "presentation": {
+    "hero": "images/01-open-spread.png",
+    "completes": [
+      "images/02-sticker-cover.png",
+      "images/03-spot-gloss.png",
+      "prints/04.webp",
+      "prints/05.webp",
+      "prints/06.webp"
+    ],
+    "details": [
+      "details/01.webp",
+      "details/02.webp"
+    ],
+    "style": "photobook-print-object"
+  },
+  "figureLayout": null,
+  "homeTitleOrder": null,
+  "prints": [
+    "01.webp",
+    "02.webp",
+    "03.webp",
+    "04.webp",
+    "05.webp",
+    "06.webp"
+  ],
+  "detailFiles": [
+    "01.webp",
+    "02.webp"
+  ]
+}

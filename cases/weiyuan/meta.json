@@ -1,0 +1,17 @@
+{
+  "id": "weiyuan",
+  "year": 2026,
+  "titleZh": "未宛｜新年禮2027",
+  "titleEn": "Weiwan New Year Gift 2027",
+  "workTypesZh": "禮品設計／包裝設計／插畫設計",
+  "workTypesEn": "Gift design / Packaging design / Illustration",
+  "cover": "images/01.png",
+  "images": [
+    "images/01.png",
+    "images/02.png",
+    "images/03.png",
+    "images/04.png"
+  ],
+  "figureLayout": "pair",
+  "homeTitleOrder": "zh-en"
+}
