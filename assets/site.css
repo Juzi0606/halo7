@@ -136,7 +136,7 @@ h1 { margin:0 0 8px; font-size:calc(var(--unit)*2.05); font-weight:400; line-hei
 .tile:hover .tile-name { text-decoration:underline; text-underline-offset:.18em }
 
 .figure { margin:0 }
-.figure img { display:block; width:100%; height:auto; background:#0a0a0a }
+.figure img { display:block; width:100%; height:auto; background:transparent }
 .figure-grid { display:grid; gap:10px; margin:0 0 12px }
 .figure-grid[data-layout="hero"] { grid-template-columns:1fr }
 .figure-grid[data-layout="pair"] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
