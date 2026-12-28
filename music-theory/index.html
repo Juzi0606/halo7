@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>音理 · Music Theory Lab</title><style>
+:root{--ink:#24332f;--muted:#718079;--paper:#f6f6f0;--white:#fff;--green:#487d6b;--border:#e2e6df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer;border:0}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #769e87;outline-offset:3px}.shell{max-width:1150px;margin:auto;min-height:100vh;display:grid;grid-template-columns:220px 1fr;gap:44px;padding:36px 32px 36px}.sidebar{position:sticky;top:36px;height:calc(100vh - 72px);display:flex;flex-direction:column}.brand{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:700;letter-spacing:-1px;margin-bottom:50px}.mark{width:42px;height:42px;background:#253f36;border-radius:14px;display:grid;place-items:center;flex-shrink:0}.mark b{display:block;width:23px;height:20px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px);clip-path:polygon(0 30%,20% 30%,20% 0,40% 0,40% 65%,60% 65%,60% 17%,80% 17%,80% 0,100% 0,100% 100%,0 100%)}.brand small{display:block;letter-spacing:1.9px;font-size:9px;font-weight:600;color:#829087}.nav{display:flex;flex-direction:column;gap:8px}.nav button{text-align:left;background:transparent;border-radius:12px;padding:14px 16px;color:#66786e;display:flex;gap:12px;align-items:center;font-weight:600}.nav .active{background:#e0e9df;color:#254d3d}.nav i{font-style:normal;font-size:19px;width:24px;text-align:center}.foot{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.8}.main{min-width:0;max-width:850px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.eyebrow{font-size:11px;font-weight:700;color:#758879;letter-spacing:2px}.version{font-size:11px;color:var(--muted);border:1px solid var(--border);padding:6px 10px;border-radius:20px}h1{font-size:34px;margin:3px 0 8px;letter-spacing:-1.7px;line-height:1.2}h2{font-size:22px;margin:0;letter-spacing:-.5px}h3,p{margin:0}p{color:var(--muted)}.hero{position:relative;isolation:isolate;overflow:hidden;background:#29463c;color:#fff;padding:32px;border-radius:24px;min-height:225px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}.hero:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-70px;top:-80px;background:repeating-radial-gradient(ellipse at center,transparent 0 12px,#d9f0c826 13px 14px,transparent 15px 24px);transform:rotate(-18deg);border-radius:50%}.hero h2{font-size:28px;color:#fff}.hero p{color:#c8d9d1;max-width:70%}.hero .eyebrow{color:#afcaba}.btn{padding:12px 20px;border-radius:12px;background:#315d4e;color:white;font-weight:650}.hero .btn{background:#ecf1e6;color:#2b4a3f}.outline{background:transparent;border:1px solid #d2ddd4;color:#416557}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 30px}.stat,.card{background:white;border:1px solid var(--border);border-radius:18px;padding:19px}.stat strong{display:block;font-size:30px;line-height:1.2;margin-top:8px}.stat span,.caption{font-size:12px;color:var(--muted)}.section{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.link{background:transparent;color:var(--green);font-size:13px}.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stage{display:flex;flex-direction:column;text-align:left;gap:9px;background:white;border:1px solid var(--border);border-radius:18px;padding:18px;min-height:177px;transition:.18s}.stage:hover,.level:hover{border-color:#82a69a;transform:translateY(-2px)}.stage h3{font-size:24px}.stage .en{font-size:10px;letter-spacing:1.1px;font-weight:bold;color:var(--c)}.stage .go{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c);margin-top:auto}.bar{height:5px;border-radius:9px;background:#e8ebe7;overflow:hidden}.bar b{height:100%;display:block;background:var(--c,var(--green));border-radius:9px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick button{background:white;border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;gap:14px;padding:18px;text-align:left}.quick .icon{background:#ecefe7;width:43px;height:43px;display:grid;place-items:center;font-size:21px;border-radius:12px}.quick strong{display:block}.tabs{display:flex;gap:6px;background:#e8ebe4;border-radius:13px;padding:5px;margin:18px 0}.tabs button{flex:1;background:none;border-radius:10px;padding:10px;color:var(--muted);font-weight:600}.tabs .active{background:#fff;color:var(--ink);box-shadow:0 2px 7px #1427220b}.levels{display:grid;gap:9px}.level{width:100%;background:white;border:1px solid var(--border);border-radius:14px;padding:15px;display:flex;gap:15px;align-items:center;text-align:left;transition:.18s}.num{width:42px;height:42px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,white);border-radius:12px;font-size:18px;font-weight:700}.level h3{font-size:16px}.level p{font-size:12px}.spacer{flex:1}.status{font-size:12px;color:var(--muted);text-align:right}.done{color:#487d6b;font-weight:700}.back{background:transparent;color:var(--green);padding:0 0 15px;font-weight:600}.quiz{max-width:680px;margin:auto}.quiz .card{padding:28px}.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;color:var(--muted);font-size:13px}.question{font-size:25px;line-height:1.45;margin:25px 0;font-weight:700}.option{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:15px;margin:10px 0;background:#fafbf9;border:1px solid #e1e6e0;border-radius:13px;min-height:57px}.letter{background:#e9ede7;color:#527063;border-radius:8px;display:grid;place-items:center;width:30px;height:30px;font-weight:700;flex-shrink:0}.option.correct{border-color:#62947c;background:#edf6ef}.option.incorrect{border-color:#ca827b;background:#fff1ee}.option:disabled{opacity:1;cursor:default}.feedback{margin:18px 0;padding:16px;background:#edf2ec;border-radius:12px}.feedback.bad{background:#fff0eb}.feedback h3{font-size:15px;margin-bottom:5px}.feedback p{color:#53665b}.wide{width:100%;margin-top:10px}.result{text-align:center;padding:30px}.score{font-size:80px;letter-spacing:-5px;font-weight:700;color:#315d4e;line-height:1.15;margin:20px 0 10px}.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1}.empty{text-align:center;padding:40px 20px;background:white;border-radius:18px;border:1px dashed #d1dcd3}.empty .symbol{font-size:38px;color:#6d927d}.wrong-item .answer{color:#477c66;margin-top:8px}.wrong-item{margin:10px 0}.wrong-item h3{font-size:16px;margin:8px 0}.profile-row{padding:18px 0;border-bottom:1px solid var(--border)}.profile-row:last-child{border:0}@media(max-width:800px){.shell{display:block;padding:18px 16px 94px;max-width:600px}.sidebar{position:static;height:auto}.brand{margin-bottom:23px;font-size:20px}.mark{width:36px;height:36px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;flex-direction:row;justify-content:space-around;background:#fff;border-top:1px solid var(--border);padding:8px 6px max(10px,env(safe-area-inset-bottom));gap:2px}.nav button{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;text-align:center}.nav i{font-size:21px}.foot{display:none}.hero{padding:24px;min-height:206px}h1{font-size:29px}.hero h2{font-size:24px}.stage-grid{grid-template-columns:1fr;gap:10px}.stage{min-height:126px;padding:16px}.stage h3{font-size:21px}.stage .en{font-size:10px}.stat{padding:13px}.stat strong{font-size:24px}.quick button{padding:13px;gap:8px}.quick .icon{width:35px;height:35px}.quiz .card{padding:18px}.question{font-size:22px}.header{margin-bottom:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark"><b></b></div><div>音理<small>MUSIC THEORY LAB</small></div></div><nav class="nav" id="nav"></nav><div class="foot">现代音乐乐理训练<br>V1.0 · 本机学习记录<br>由基础走向音乐应用</div></aside><main class="main" id="app"></main></div><script>
+/* Original educational content. Shared browser/WeChat engine. */
+const levels=[
+['音的认识','音名、唱名与键盘排列'],['音高与记谱','谱号、音区与简谱'],['全音与半音','升降记号与等音'],['节奏基础','音符、休止符与时值'],['节拍与律动','拍号、强弱拍与切分'],['基础音程','度数与大小纯音程'],['大调音阶','调号与音阶构成'],['小调音阶','自然、和声与旋律小调'],['三和弦','大小增减三和弦'],['调内和弦','顺阶和弦与级数'],
+['进阶音程','复音程、增减与转位'],['七和弦','Maj7、m7、7、半减与减七'],['色彩和弦','add9、sus、扩展音'],['和弦转位','Slash chord 与低音'],['功能和声','主、下属与属功能'],['和声进行','终止式与五度循环'],['调式体系','七种自然调式'],['特殊音阶','五声音阶与布鲁斯'],['副属和弦','临时主音化'],['转调体系','共同和弦与调性判断'],
+['调式互换','同主音调式借用'],['进阶属和声','变化属和弦与张力解决'],['和弦替代','三全音与功能替代'],['声部进行','共同音与最小移动'],['和弦排列','Voicing 与 Drop 2'],['非功能和声','持续低音与调式和声'],['旋律与和声','和弦音与非和弦音'],['和声重构','和声扩展与低音重构'],['音乐动机与结构','重复、模进与变奏'],['综合音乐分析','调性、节奏、织体与编曲']
+].map((a,i)=>({id:i+1,title:a[0],desc:a[1],stage:Math.floor(i/10)}));
+const stages=[{title:'初级',en:'FOUNDATION',desc:'识别 · 记忆',color:'#487D6B',pass:80},{title:'中级',en:'DEVELOPMENT',desc:'理解 · 推导',color:'#507B9B',pass:85},{title:'高级',en:'ADVANCED',desc:'分析 · 应用',color:'#A37E46',pass:85}];
+const bank={
+1:[
+['十二平均律中一个八度有几个半音？','12','7','8','6','八度包含十二个半音。'],
+['钢琴两个相邻琴键（含黑键）之间通常相差？','半音','全音','小三度','纯四度','相邻键之间相差半音。'],
+['固定唱名中，Do 对应哪个自然音名？','C','D','A','G','固定唱名 Do 对应 C。'],
+['自然音名按音高排列，F 后面是？','G','E','A','B','自然音名循环为 C D E F G A B。'],
+['两个黑键一组，左边白键是？','C','F','A','B','两个黑键左边的白键是 C。']],
+2:[
+['高音谱号的第二线表示哪个音？','G','F','C','D','高音谱号从下往上第二线为 G。'],
+['低音谱号从下往上第四线表示？','F','G','E','D','低音谱号第四线为 F。'],
+['标准简谱中，在数字上方加一点表示？','升高一个八度','升高半音','延长一拍','降低一个八度','上方一点表示高八度。'],
+['高音谱表下加一线表示？','中央 C','中央 D','中央 E','中央 F','中央 C 位于高音谱表下加一线。'],
+['在首调简谱 1=D 中，数字 3 表示？','F♯','F','E','G','D 大调的三级是 F♯。']],
+3:[
+['E 与 F 之间相差？','半音','全音','小三度','纯四度','自然音 E–F 与 B–C 为半音。'],
+['十二平均律中 C♯ 的等音是？','D♭','D','C♭','B♭','C♯ 与 D♭ 音高相同、拼写不同。'],
+['降记号 ♭ 的作用是？','降低半音','降低全音','升高半音','保持原音','降记号使音高降低半音。'],
+['两个半音等于？','一个全音','一个八度','小三度','纯五度','一个全音等于两个半音。'],
+['B 与 C 之间相差？','半音','全音','三半音','四半音','B–C 是自然半音。']],
+4:[
+['4/4 拍中四分音符占几拍？','1','2','0.5','4','4/4 拍以四分音符为一拍。'],
+['4/4 拍中附点四分音符占几拍？','1.5','1','2','3','附点增加原时值的一半。'],
+['两个八分音符合计几分音符？','四分音符','二分音符','全音符','十六分音符','两个八分音符等于一个四分音符。'],
+['延音线连接相同音高时，怎么演奏？','合并时值，不重奏第二音','第二音重奏','第二音变高','第二音休止','延音线合并相同音高的时值。'],
+['4/4 拍中二分休止符占几拍？','2','1','0.5','4','二分休止符在 4/4 拍中占两拍。']],
+5:[
+['3/4 拍每小节有几个四分音符单位？','3','4','6','2','分子为 3，分母 4 表示四分音符单位。'],
+['常规 4/4 拍中最强拍是？','第1拍','第2拍','第3拍','第4拍','通常第一拍是最强拍。'],
+['6/8 拍通常感受到几个大拍？','2','3','4','6','典型复二拍，每大拍为附点四分音符。'],
+['三连音将两个同类常规音符的时值均分为？','3份','2份','4份','6份','常见三连音在两个同类音符时值内均分三份。'],
+['切分节奏常见的特点是？','强调弱拍或弱位','每拍等强','只在强拍奏音','改变调号','切分常将重音移到弱拍或弱位。']],
+11:[
+['大三度转位后是？','小六度','大六度','纯五度','小三度','转位两音程度数之和为9，大小互换。'],
+['纯四度转位后是？','纯五度','增四度','大五度','纯八度','纯音程转位仍为纯音程。'],
+['大九度比大二度多了？','一个八度','一个半音','一个全音','纯五度','九度为二度加八度。'],
+['增四度转位后是？','减五度','纯五度','小五度','增五度','增与减在转位时互换。'],
+['小七度转位后是？','大二度','小二度','大三度','纯二度','大小互换，七度转为二度。']],
+13:[
+['Cadd9 与 Cmaj9 的主要区别？','后者包含大七度','前者包含小七度','后者不含三度','前者为小和弦','Cadd9 不要求七音；Cmaj9 包含大七音。'],
+['Csus4 用哪个音替代 E？','F','D','G','B','sus4 以纯四度替换三度。'],
+['Csus2 的构成音是？','C D G','C E G','C F G','C D F','sus2 为根音、大二度、纯五度。'],
+['C6 的附加音是？','A','B','B♭','D','C6 为 C E G A。'],
+['C9 的七音是？','B♭','B','A','D','无 maj 标记的 9 一般指属九和弦，含小七音。']],
+14:[
+['C/E 的最低音是？','E','C','G','F','斜线后指定低音。'],
+['G7/B 是 G7 的哪种转位？','第一转位','原位','第二转位','第三转位','B 是 G7 的三音。'],
+['Dm7/C 的最低音属于？','七音','三音','五音','根音','Dm7 构成为 D F A C。'],
+['C/E → F → G/D → C 的低音走向？','E F D C','C F G C','E A D C','G F D E','斜线后的音为实际低音。'],
+['C/G 属于？','第二转位','第一转位','第三转位','原位','G 是 C 三和弦的五音。']],
+15:[
+['C大调最典型的属功能和弦？','G7','F','Am','C','G7 是 V7，导音 B 与七音 F 产生解决倾向。'],
+['C大调中 IV 级和弦通常具有？','下属（前属）功能','主功能','属功能','无调性','F 是典型下属和弦。'],
+['C大调最稳定的主三和弦？','C','G','F','Dm','I级为主和弦。'],
+['C大调典型 ii–V–I 是？','Dm G C','D G C','Am F G','C F Am','ii 为 Dm，V 为 G，I 为 C。'],
+['属七 G7 的导音 B 通常解决到？','C','A','F','G','导音有向主音上行半音的倾向。']],
+16:[
+['乐句在 C 大调以 G7→Am 结束，属于？','阻碍终止','正格终止','变格终止','半终止','属和弦解决到 vi 而非 I。'],
+['在 C 大调中，F→C 结束属于？','变格终止','半终止','阻碍终止','属功能延长','IV→I 是变格终止的典型形式。'],
+['乐句停在 V 级通常称为？','半终止','正格终止','阻碍终止','变格终止','半终止结束在属和弦。'],
+['以下哪个连续根音进行每次下行纯五度（可转八度）？','D G C','C D E','C F♯ C','C E G','D→G→C 是连续下行五度的音级关系。'],
+['C 大调的正格终止典型和弦对是？','G C','F C','C G','G Am','V→I 为正格终止的核心。']],
+18:[
+['C 大调五声音阶包含？','C D E G A','C D E F G','C E F G B','C D F G B','大调五声音阶为 1 2 3 5 6。'],
+['A 小调五声音阶包含？','A C D E G','A B C D E','A C D F G','A B D E G','小调五声音阶为 1 ♭3 4 5 ♭7。'],
+['A 小调布鲁斯音阶相对小调五声音阶添加？','E♭','B','F','G♯','添加降五级蓝调音。'],
+['大调五声音阶相对自然大调省略哪两级？','4 和 7','2 和 6','3 和 5','1 和 7','省略四级和七级。'],
+['全音音阶每相邻音的距离？','全音','半音','小三度','纯四度','全音音阶由连续全音构成。']],
+20:[
+['C大调转到 G大调时，下列共同三和弦是？','Em','D','F','Bdim','Em 在 C 与 G 大调内分别为 iii、vi。'],
+['新调的 V7→I 被持续建立，可能意味着？','形成新调中心','只改变速度','增加音量','必然保持原调','持续的新调终止有助确认转调。'],
+['直接转调的典型做法是？','不经共同和弦直接建立新调','只改变旋律节奏','保持原调主音','只改变配器','直接转调不需要共同和弦过渡。'],
+['C大调短暂出现 D7→G 后回到 C，最稳妥的判断是？','可能是属音主音化','一定转到 G','一定转到 D','一定无调','短暂副属解决不足以单独证明完整转调。'],
+['C大调的关系小调是？','Am','Cm','Em','Gm','同调号的关系小调为 A 小调。']],
+21:[
+['C 大调中的 Fm→C，Fm 常借自？','C 自然小调','C Lydian','G 大调','C Mixolydian','Fm 是同主音小调的 iv。'],
+['C大调借用 A♭ 大三和弦，其级数是？','♭VI','VI','♭III','♭VII','A♭ 为 C 的降六级。'],
+['C 大调借入 B♭ 大三和弦，最直接的级数记号？','♭VII','VII','♭II','iv','B♭ 为降七级根音。'],
+['C大调借入 E♭ 大三和弦，级数为？','♭III','iii','♭VI','♭II','E♭ 为降三级音。'],
+['C 大调中 Fm 的 A♭ 向哪一音下行半音可解决至 C 和弦？','G','E','C','B','A♭→G 是典型小下属色彩的解决。']],
+22:[
+['G7(♭9) 中的 ♭9 是？','A♭','A','B♭','E♭','G 的大九度为 A，降九度是 A♭。'],
+['G7(♯5) 的升五音是？','D♯','D','E♭♭','C♯','G 的纯五度是 D，升高为 D♯。'],
+['G7(♭9)→C 中 A♭ 下行半音至？','G','E','B','C','A♭→G 是半音解决。'],
+['G7(♯9) 的升九音理论拼写？','A♯','B','A♭','B♭♭','G 的九音 A 升半音为 A♯。'],
+['G7 的三音 B、七音 F 形成？','减五度','纯五度','大三度','纯四度','B→F 为减五度，即三全音。']],
+23:[
+['G7 的三全音替代属七和弦是？','D♭7','D♭maj7','F♯m7','A♭7','两者根音相距三全音，三音与七音等音互换。'],
+['C7 的三全音替代属七和弦是？','G♭7','G7','D♭7','E7','C 到 G♭ 相距六半音。'],
+['C大调中 Am 与 C 共享哪些音？','C E','C G','A G','A B','Am=A C E；C=C E G。'],
+['用 D♭7→C 替代 G7→C，根音运动变化为？','下行半音','上行全音','下行三度','上行八度','D♭→C 是下行半音。'],
+['下列何者可作为 C 大调主功能的常见替代选择？','Am','G7','D7','Bdim','vi 与 I 共享 C E，常可承担主功能延展。']],
+24:[
+['Dm7→G7，Dm7 的三音 F 变成 G7 的？','七音','三音','五音','根音','F 是 G7 七音，可保留为共同音。'],
+['G7→Cmaj7，七音 F 最典型下行到？','E','D','G','B','属七的七音通常下行至主和弦三音。'],
+['Dm7 的七音 C 到 G7 的三音，最小下行是？','B','A','G','F','C→B 下行半音。'],
+['C→Am 可保留哪些共同音？','C E','C G','E G','A C','C 与 Am 共有 C E。'],
+['声部连接中最小移动原则强调？','尽量保留共同音并小幅移动','每声部都跳八度','全部声部同向大跳','删除所有三音','保留共同音及级进可以使声部平滑。']],
+25:[
+['密集排列 C–E–G–B 使用 Drop 2 后（低到高）？','G C E B','C G E B','E C G B','B C E G','将第二高音 G 降一个八度。'],
+['Cmaj7 中 Guide Tones 通常是？','E B','C G','D A','F A','三音 E 与七音 B 表明和弦性质。'],
+['G7 在有贝斯奏根音时，可用哪对引导音明确属七性质？','B F','G D','A C','D G','三音 B 与七音 F 是关键。'],
+['将密集排列 D F A C 的第二高音降低八度后？','A D F C','D A F C','F D A C','C D F A','第二高音为 A，降八度置于最低。'],
+['开放排列与密集排列的主要区别？','声部间距更宽','必然改变和弦功能','只保留根音','必然转调','开放排列通过移八度扩大音域。']],
+26:[
+['强化 D Phrygian 降二级与主音中心的循环？','Dm–E♭/D–Dm','Dm–A7–Dm','Dm–G–C','Dm–F♯–B','D 持续低音配合 E♭ 突出 ♭2。'],
+['持续低音（Pedal point）是？','和声变化时保留一个低音','低音每拍随机变化','不使用低音','只有终止式','持续低音在其他声部变化时维持同音。'],
+['保持相同和弦形态整体平移常称？','平行和声','副属和弦','正格终止','关系小调','平行和声保留和弦结构整体移位。'],
+['C Lydian 中最能突出其特征的音是？','F♯','F','B♭','E♭','Lydian 的特征是升四级。'],
+['调式和声中避免频繁 V7–I 的一个目的？','保持调式色彩而非强化功能终止','取消节拍','禁止三和弦','固定音色','传统属主终止可能将听觉拉向功能调性。']],
+27:[
+['在 C 三和弦持续时，旋律 E 属于？','和弦三音','非和弦音','七音','根音','C 三和弦由 C E G 构成。'],
+['C 和弦上旋律 C–D–E，D 在弱拍级进连接，通常属于？','经过音','下方辅助音','延留音','根音','D 级进连接两个和弦音。'],
+['C 和弦上旋律 E–F–E，F 在弱拍，通常属于？','上方辅助音','下方辅助音','经过音','根音','离开和弦音后级进返回。'],
+['Cmaj9 中旋律 D 可视为？','九音','三音','五音','七音','D 是 C 的大九度色彩音。'],
+['为旋律音 E 配和声，哪些和弦都含 E？','C 与 Am','G 与 F','Dm 与 Bdim','B♭ 与 Gm','C 与 Am 都包含 E。']],
+28:[
+['保留 C 和弦性质并增加大七、九度色彩，最直接选？','Cmaj9','Cm9','C7♭9','Cdim7','Cmaj9 扩展大三和弦。'],
+['将 G7→C 替换为 D♭7→C 使用的是？','三全音替代','关系小调转调','原位转位','音阶移调','D♭7 为 G7 的三全音替代。'],
+['C–Am–F 中若低音需形成 C–B–A–F，可插入？','G/B（在 C 与 Am 之间）','Dm（在 C 与 Am 之间）','E♭（在 C 与 Am 之间）','F♯（在 C 与 Am 之间）','G/B 指定 B 为低音。'],
+['C–G7–C 中在 G7 前加入 Dm7 的作用？','形成 ii–V–I','变为 C 小调','取消属功能','构成变格终止','Dm7 是 C 大调前属和弦。'],
+['重配和声时最需要优先核对？','旋律与新和弦的音程关系及风格','和弦符号越长越好','只增加和弦数量','所有声部都跳进','重配需要尊重旋律与预期色彩。']],
+29:[
+['把短动机整体移高并保持音程结构，通常称？','移调','反行','逆行','减值','移调保持音程关系。'],
+['同一动机在不同音高层次连续出现，常称？','模进','休止','转位和弦','变格终止','模进是在不同音高重复动机结构。'],
+['将动机各时值扩大为原来的两倍，称为？','增值','减值','倒影','逆行','增值延长各音时值。'],
+['将动机音符顺序反过来，称为？','逆行','反行','增值','模进','逆行改变时间顺序。'],
+['发展循环动机同时保持辨识度，较合理的方法？','保留核心节奏并改变部分音高','每次完全随机','删除所有重复','只增大音量','保留核心特征可维持动机身份。']],
+30:[
+['D Dorian 与 D 自然小调的关键音差异是？','B 对 B♭','F♯ 对 F','C♯ 对 C','E♭ 对 E','Dorian 的自然六级 B 与 Aeolian 的 B♭ 不同。'],
+['若主歌需要叙述感、副歌需要更厚的织体，最合理的是？','先减少声部，副歌逐步叠加声部','全曲所有声部始终满奏','仅提高总音量','任意改变拍号','通过织体与动态层次形成结构对比。'],
+['C–Am–Fm–G7–C 中 Fm 的作用最符合？','借用小下属色彩','C大调顺阶 IV','副属 V/V','G大调主和弦','Fm 属同主音小调借用 iv。'],
+['Dm7–G7–Cmaj7 中 F→F→E 体现？','共同音保留与半音解决','三全音替代','平行八度','转调到 D','F 在前两和弦保留，最后解决至 E。'],
+['6/8 拍中若突出两个大拍，每大拍可细分？','三个八分音符','两个四分音符','四个八分音符','六个十六分音符','典型复二拍，每大拍三等分。']]
+};
+const keys=[['C','D','E','F','G','A','B'],['D♭','E♭','F','G♭','A♭','B♭','C'],['D','E','F♯','G','A','B','C♯'],['E♭','F','G','A♭','B♭','C','D'],['E','F♯','G♯','A','B','C♯','D♯'],['F','G','A','B♭','C','D','E'],['F♯','G♯','A♯','B','C♯','D♯','E♯'],['G','A','B','C','D','E','F♯'],['A♭','B♭','C','D♭','E♭','F','G'],['A','B','C♯','D','E','F♯','G♯'],['B♭','C','D','E♭','F','G','A'],['B','C♯','D♯','E','F♯','G♯','A♯']];
+const notes=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const roman=['I','ii','iii','IV','V','vi','vii°']; const seq=['大三和弦','小三和弦','小三和弦','大三和弦','大三和弦','小三和弦','减三和弦'];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function row(q,a,b,c,d,e){return [q,a,b,c,d,e]}
+function dynamic(id){
+ let r=[];
+ if(id===6){const intervals=[['小二度',1],['大二度',2],['小三度',3],['大三度',4],['纯四度',5],['纯五度',7],['小六度',8],['大六度',9],['小七度',10],['大七度',11],['纯八度',12]];intervals.forEach(([n,s])=>r.push(row(n+'包含多少个半音？',String(s),String(s===12?9:s+1),String(s===1?5:s-1),String(s===2?7:0),n+'包含 '+s+' 个半音。')))}
+ if(id===7)keys.forEach(k=>{for(let i=1;i<7;i++){let wrong=shuffle(k.filter(x=>x!==k[i])).slice(0,3);r.push(row(k[0]+' 大调第 '+(i+1)+' 级音是？',k[i],...wrong,'音阶：'+k.join(' – ')))}})
+ if(id===8)keys.forEach(k=>{let a=k[5],natural=[k[5],k[6],k[0],k[1],k[2],k[3],k[4]];r.push(row(a+' 自然小调的第三级音？',natural[2],natural[1],natural[3],natural[5],'自然小调音阶：'+natural.join(' – ')))});
+ if(id===8)r.push(...[['和声小调相对自然小调升高哪一级？','第七级','第六级','第二级','第四级','和声小调升高七级。'],['经典旋律小调上行相对自然小调升高？','六、七级','二、三级','四、五级','仅七级','传统旋律小调上行升高六七级，下行还原。'],['自然小调的音程结构为？','全半全全半全全','全全半全全全半','半全全全半全全','全半全半全全全','自然小调为全半全全半全全。']]);
+ if(id===9||id===12){const types=id===9?[['大三和弦','0–4–7'],['小三和弦','0–3–7'],['增三和弦','0–4–8'],['减三和弦','0–3–6']]:[['大七和弦','0–4–7–11'],['小七和弦','0–3–7–10'],['属七和弦','0–4–7–10'],['半减七和弦','0–3–6–10'],['减七和弦','0–3–6–9']];types.forEach(([t,s])=>{let w=shuffle(types.filter(x=>x[1]!==s)).slice(0,3).map(x=>x[1]);r.push(row(t+'从根音起的半音距离是？',s,...w,t+'的构成半音距离为 '+s+'。'))});keys.forEach(k=>{let a=id===9?[0,2,4]:[0,2,4,6];let good=a.map(i=>k[i]).join(' ');r.push(row(k[0]+(id===9?' 大三和弦':' maj7')+' 的构成音？',good,[0,1,4,...(id===12?[6]:[])].map(i=>k[i]).join(' '),[0,3,4,...(id===12?[6]:[])].map(i=>k[i]).join(' '),[0,2,5,...(id===12?[6]:[])].map(i=>k[i]).join(' '),'构成音：'+good))})}
+ if(id===10)keys.forEach(k=>roman.forEach((rn,i)=>{let a=k[i]+['','m','m','','','m','dim'][i];let wrong=shuffle(k.map((x,j)=>x+['','m','m','','','m','dim'][j]).filter(x=>x!==a)).slice(0,3);r.push(row(k[0]+' 大调 '+rn+' 级三和弦是什么？',a,...wrong,'第 '+(i+1)+' 级：'+k[i]+'，构成 '+seq[i]+'。'))}))
+ if(id===17){let modes=[['Ionian','自然大调'],['Dorian','相对自然小调升六级'],['Phrygian','相对自然小调降二级'],['Lydian','相对自然大调升四级'],['Mixolydian','相对自然大调降七级'],['Aeolian','自然小调'],['Locrian','相对自然小调降二、五级']];modes.forEach(([n,a])=>r.push(row(n+' 的音阶特征是？',a,...shuffle(modes.filter(x=>x[1]!==a)).slice(0,3).map(x=>x[1]),n+'：'+a+'。')))}
+ if(id===19)keys.forEach((k,p)=>{let root=k[1];let ans=root+'7';r.push(row(k[0]+' 大调的 V7/V 是？',ans,k[4]+'7',k[0]+'7',k[5]+'7',k[4]+' 是原调属音，'+root+'7 是它的属七和弦。'))})
+ return r
+}
+function pool(id){return (bank[id]||[]).concat(dynamic(id)).map((r,i)=>({id:id+'-'+i,level:id,question:r[0],answer:r[1],options:r.slice(1,5),explanation:r[5]}))}
+function session(id,count=5){return shuffle(pool(id)).slice(0,count).map(q=>({...q,options:shuffle(q.options)}))}
+function fresh(){return {progress:{},wrong:{},attempts:0,correct:0}}
+function record(state,q,choice,review=false){let ok=choice===q.answer;if(ok){state.correct++;if(review)delete state.wrong[q.id]}else{let old=state.wrong[q.id];state.wrong[q.id]={...q,chosen:choice,times:(old?.times||0)+1}}state.attempts++;return ok}
+function finish(state,id,correct,total){let score=Math.round(100*correct/total),p=state.progress[id]||{best:0,tries:0,passed:false};state.progress[id]={best:Math.max(p.best,score),tries:p.tries+1,passed:p.passed||100*correct/total>=stages[levels[id-1].stage].pass};return {score,passed:100*correct/total>=stages[levels[id-1].stage].pass}}
+function stats(state){return {passed:levels.filter(l=>state.progress[l.id]?.passed).length,wrong:Object.keys(state.wrong).length,accuracy:state.attempts?Math.round(state.correct/state.attempts*100):0}}
+const api={levels,stages,pool,session,fresh,record,finish,stats,shuffle};
+if(typeof module!=='undefined')module.exports=api;else window.Theory=api;
+</script><script>
+const T=window.Theory, app=document.getElementById('app'), menu=document.getElementById('nav');
+let state;try{state=JSON.parse(localStorage.getItem('yinli-v1'))||T.fresh()}catch(e){state=T.fresh()}
+let view='home',stage=0,quiz=null;const num=n=>String(n).padStart(2,'0');
+function save(){try{localStorage.setItem('yinli-v1',JSON.stringify(state))}catch(e){document.getElementById('notice')?.remove();let p=document.createElement('p');p.id='notice';p.textContent='当前浏览器未允许保存记录，本次学习仍可继续。';document.body.append(p)}}
+function esc(x){return String(x).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]))}
+function heading(title,desc){return '<header><div><h1>'+title+'</h1><p>'+desc+'</p></div><span class="version">V1.0</span></header>'}
+function navigate(v,s){view=v;if(s!==undefined)stage=s;quiz=null;render();window.scrollTo(0,0)}
+function start(id,review=false){let questions=review?T.shuffle(Object.values(state.wrong)).map(q=>({...q,options:T.shuffle(q.options)})):T.session(id,5);if(!questions.length)return;quiz={id,review,questions,index:0,selected:-1,correct:0,ended:false};view='quiz';render();window.scrollTo(0,0)}
+function choose(i){if(!quiz||quiz.selected!==-1||quiz.ended)return;let q=quiz.questions[quiz.index];quiz.selected=i;if(T.record(state,q,q.options[i],quiz.review))quiz.correct++;save();render()}
+function next(){if(!quiz||quiz.selected===-1)return;if(++quiz.index===quiz.questions.length){quiz.ended=true;if(!quiz.review)quiz.result=T.finish(state,quiz.id,quiz.correct,quiz.questions.length);save()}quiz.selected=-1;render();window.scrollTo(0,0)}
+function render(){let st=T.stats(state);menu.innerHTML=[['home','⌂','学习'],['bank','▤','题库'],['wrong','↻','错题'],['profile','◎','我的']].map(([v,i,n])=>'<button class="'+((view===v||(view==='quiz'&&v==='bank'))?'active':'')+'" onclick="navigate(\''+v+'\')"><i>'+i+'</i>'+n+'</button>').join('');
+if(view==='home'){let l=T.levels.find(l=>!state.progress[l.id]?.passed)||T.levels[0];app.innerHTML=heading('音乐，从理解开始。','现代乐理 · 分级训练')+'<section class="hero"><div class="eyebrow">继续学习</div><h2>LV.'+num(l.id)+' '+l.title+'</h2><p>'+l.desc+'</p><button class="btn" onclick="start('+l.id+')">开始练习　→</button></section><div class="stats"><div class="stat"><span>已通关</span><strong>'+st.passed+'<small style="font-size:14px;color:#718079"> / 30</small></strong></div><div class="stat"><span>累计正确率</span><strong>'+st.accuracy+'%</strong></div><div class="stat"><span>待复习错题</span><strong>'+st.wrong+'</strong></div></div><div class="section"><h2>分级训练</h2><button class="link" onclick="navigate(\'bank\')">全部关卡 →</button></div><div class="stage-grid">'+T.stages.map((s,i)=>{let pass=T.levels.filter(l=>l.stage===i&&state.progress[l.id]?.passed).length;return '<button class="stage" style="--c:'+s.color+'" onclick="navigate(\'bank\','+i+')"><div class="en">'+s.en+'</div><h3>'+s.title+'乐理</h3><p>'+s.desc+'</p><div class="bar"><b style="width:'+pass*10+'%"></b></div><div class="go"><span>'+pass+' / 10 关</span><span>→</span></div></button>'}).join('')+'</div><div class="section"><h2>巩固练习</h2></div><div class="quick"><button onclick="navigate(\'wrong\')"><span class="icon">↻</span><div><strong>错题复习</strong><span class="caption">'+st.wrong+' 道待掌握</span></div></button><button onclick="navigate(\'profile\')"><span class="icon">◎</span><div><strong>学习档案</strong><span class="caption">查看成绩</span></div></button></div>'}
+else if(view==='bank'){let s=T.stages[stage];app.innerHTML=heading('训练题库','选择适合你的学习阶段')+'<div class="tabs">'+T.stages.map((a,i)=>'<button class="'+(stage===i?'active':'')+'" onclick="navigate(\'bank\','+i+')">'+a.title+'</button>').join('')+'</div><div class="section"><div><div class="eyebrow" style="color:'+s.color+'">'+s.en+'</div><h2>'+s.title+' · '+s.desc+'</h2></div><span class="caption">每轮 5 题</span></div><div class="levels">'+T.levels.filter(l=>l.stage===stage).map(l=>{let p=state.progress[l.id];return '<button class="level" style="--c:'+s.color+'" onclick="start('+l.id+')"><span class="num">'+num(l.id)+'</span><div><h3>'+l.title+'</h3><p>'+l.desc+'</p></div><span class="spacer"></span><div class="status '+(p?.passed?'done':'')+'">'+(p?.passed?'✓ 已通关':p?'最高 '+p.best+' 分':'未开始')+'<br>'+T.pool(l.id).length+' 题　›</div></button>'}).join('')+'</div>'}
+else if(view==='quiz'){let qz=quiz,l=T.levels[qz.id-1],s=l?T.stages[l.stage]:null;if(qz.ended){let score=Math.round(qz.correct/qz.questions.length*100);app.innerHTML='<div class="quiz"><button class="back" onclick="navigate(\''+(qz.review?'wrong':'bank')+'\')">← 返回</button><div class="card result"><div class="eyebrow">训练完成</div><div class="score">'+score+'<small style="font-size:24px;letter-spacing:0"> 分</small></div><h2>'+(qz.review?'复习结束':qz.result.passed?'关卡通过':'继续加油')+'</h2><p style="margin-top:12px">答对 '+qz.correct+' / '+qz.questions.length+' 题'+(!qz.review?' · 通关要求 '+s.pass+'%':' · 答对的错题已移出错题本')+'</p><div class="actions"><button class="btn outline" onclick="navigate(\''+(qz.review?'wrong':'bank')+'\')">返回列表</button><button class="btn" '+(qz.review&&!Object.keys(state.wrong).length?'disabled':'')+' onclick="start('+qz.id+','+qz.review+')">再练一次</button></div></div></div>';return}
+let q=qz.questions[qz.index],answered=qz.selected!==-1,good=answered&&q.options[qz.selected]===q.answer;app.innerHTML='<div class="quiz"><button class="back" onclick="navigate(\''+(qz.review?'wrong':'bank')+'\')">← 退出练习</button><div class="card"><div class="meta"><strong>'+(qz.review?'错题复习':'LV.'+num(l.id)+' '+l.title)+'</strong><span>'+num(qz.index+1)+' / '+num(qz.questions.length)+'</span></div><div class="bar"><b style="width:'+((qz.index+1)/qz.questions.length*100)+'%"></b></div><div class="caption" style="margin-top:22px">单项选择题</div><div class="question">'+esc(q.question)+'</div>'+q.options.map((o,i)=>'<button class="option '+(answered?(o===q.answer?'correct':i===qz.selected?'incorrect':''):'')+'" '+(answered?'disabled':'')+' onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span><span class="spacer"></span>'+(answered&&o===q.answer?'✓':answered&&i===qz.selected?'×':'')+'</button>').join('')+(answered?'<div class="feedback '+(good?'':'bad')+'"><h3>'+(good?'回答正确':'回答错误 · 正确答案：'+esc(q.answer))+'</h3><p>'+esc(q.explanation)+'</p></div>':'')+'<button class="btn wide" '+(answered?'':'disabled')+' onclick="next()">'+(qz.index===qz.questions.length-1?'查看成绩':'下一题　→')+'</button></div></div>'}
+else if(view==='wrong'){let w=Object.values(state.wrong);app.innerHTML=heading('错题本','针对薄弱知识点反复巩固')+(w.length?'<button class="btn wide" onclick="start(0,true)">开始复习 · '+w.length+' 题</button>'+w.map(q=>'<div class="card wrong-item"><span class="caption">LV.'+num(q.level)+' '+T.levels[q.level-1].title+' · 错误 '+q.times+' 次</span><h3>'+esc(q.question)+'</h3><p>你的答案：'+esc(q.chosen)+'</p><div class="answer">正确答案：'+esc(q.answer)+'</div><p>'+esc(q.explanation)+'</p></div>').join(''):'<div class="empty"><div class="symbol">✓</div><h2>暂时没有错题</h2><p>答错的题目将自动收录。</p><button class="btn" style="margin-top:18px" onclick="navigate(\'bank\')">开始训练</button></div>')}
+else {app.innerHTML=heading('学习档案','记录每一次进步')+'<div class="stats"><div class="stat"><span>累计答题</span><strong>'+state.attempts+'</strong></div><div class="stat"><span>正确率</span><strong>'+st.accuracy+'%</strong></div><div class="stat"><span>通关</span><strong>'+st.passed+'</strong></div></div><div class="card">'+T.stages.map((s,i)=>{let pass=T.levels.filter(l=>l.stage===i&&state.progress[l.id]?.passed).length;return '<div class="profile-row"><div class="meta"><h3>'+s.title+'乐理</h3><span>'+pass+'/10</span></div><div class="bar" style="--c:'+s.color+'"><b style="width:'+pass*10+'%"></b></div></div>'}).join('')+'</div><div class="section"><h2>关卡成绩</h2></div>'+ (Object.keys(state.progress).length?'<div class="card">'+T.levels.filter(l=>state.progress[l.id]).map(l=>'<div class="profile-row"><div class="meta"><strong>LV.'+num(l.id)+' '+l.title+'</strong><span>'+state.progress[l.id].best+' 分 · '+state.progress[l.id].tries+' 次</span></div></div>').join('')+'</div>':'<div class="empty"><p>完成一次关卡练习后，成绩会显示在这里。</p></div>')+'<div class="section"><h2>数据管理</h2></div><div class="card"><p>学习记录仅保存在当前浏览器。清除后无法恢复。</p><button class="btn outline wide" onclick="if(confirm(\'确定清除所有学习记录？\')){state=T.fresh();save();render()}">清除学习记录</button></div>'}
+}
+render();
+</script></body></html>
+
