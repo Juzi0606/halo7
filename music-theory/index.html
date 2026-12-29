@@ -146,6 +146,7 @@ h1{font-size:26px}
 .pill.active{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
 .piano-wrap{padding:8px 0 4px;width:100%}
 .piano{position:relative;display:flex;width:100%;min-width:0;height:176px;user-select:none;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.wkey,.bkey{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wkey{position:relative;flex:1;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .08s ease}
 .wkey:last-child{border-right:0}
 .wkey:hover{background:#f5f5f5}
@@ -447,14 +448,37 @@ function stopPlay(){
   playTimers.forEach(t=>clearTimeout(t));playTimers=[];
   playNodes.forEach(n=>{try{n.stop()}catch(e){}});playNodes=[];
 }
-function tone(midi,dur=0.75,type='triangle',vol=0.18,delay=0,track=false){
-  let c=ac(),t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
-  o.type=type;o.frequency.setValueAtTime(m2f(midi),t);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(vol,t+0.015);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.03);
-  if(track)playNodes.push(o);
+function tone(midi,dur=0.85,type='piano',vol=0.22,delay=0,track=false){
+  let c=ac();
+  const fire=()=>{
+    let t=c.currentTime+delay,freq=m2f(midi);
+    let master=c.createGain();
+    master.gain.setValueAtTime(0.0001,t);
+    master.gain.linearRampToValueAtTime(vol,t+0.008);
+    master.gain.exponentialRampToValueAtTime(vol*0.42,t+Math.min(0.18,dur*0.35));
+    master.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    if(type==='piano'||type==='triangle'){
+      let flt=c.createBiquadFilter();
+      flt.type='lowpass';
+      flt.frequency.setValueAtTime(Math.min(5200,freq*9),t);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(900,freq*2.8),t+dur*0.8);
+      flt.connect(master);master.connect(c.destination);
+      [[1,1,'triangle'],[2,0.48,'sine'],[3,0.22,'sine'],[4,0.1,'sine']].forEach(([mul,amp,wf])=>{
+        let o=c.createOscillator(),g=c.createGain();
+        o.type=wf;o.frequency.setValueAtTime(freq*mul,t);
+        g.gain.setValueAtTime(amp,t);
+        o.connect(g);g.connect(flt);o.start(t);o.stop(t+dur+0.04);
+        if(track)playNodes.push(o);
+      });
+    }else{
+      let o=c.createOscillator();
+      o.type=type;o.frequency.setValueAtTime(freq,t);
+      o.connect(master);master.connect(c.destination);
+      o.start(t);o.stop(t+dur+0.04);
+      if(track)playNodes.push(o);
+    }
+  };
+  if(c.state==='suspended')c.resume().then(fire);else fire();
 }
 function clickSound(high){
   let c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();
@@ -503,9 +527,14 @@ function activeDesc(){
   let src=st.mode==='scale'?SCALES[st.scale]:CHORDS[st.chord];
   return src[src.length-1];
 }
+function showNote(midi){
+  let el=document.getElementById('lastNote');
+  if(el)el.textContent='当前发声：'+NOTES[midi%12]+(Math.floor(midi/12)-1)+' · '+Math.round(m2f(midi))+' Hz';
+}
 function playKey(midi){
-  tone(midi,0.9,'triangle',0.2,0);
+  tone(midi,0.95,'piano',0.24,0);
   flashKey(midi);
+  showNote(midi);
 }
 function playSelection(alt){
   let offs=activeOffsets();if(!offs.length)return;
@@ -682,11 +711,11 @@ function buildPiano(){
   return '<div class="piano-wrap"><div class="piano'+(st.octs===2?' two-oct':'')+'">'
     +whites.map(k=>{
       let cls='wkey'+(k.pc===rootPc?' root':set.has(k.pc)?' in-scale':'');
-      return '<div class="'+cls+'" data-midi="'+k.m+'" onmousedown="Lab.playKey('+k.m+')" ontouchstart="event.preventDefault();Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+(k.m===60?'4':k.m===72?'5':'')+'</div>';
+      return '<div class="'+cls+'" data-midi="'+k.m+'" onpointerdown="Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+(k.m===60?'4':k.m===72?'5':'')+'</div>';
     }).join('')
     +blacks.map(k=>{
       let cls='bkey'+(k.pc===rootPc?' root':set.has(k.pc)?' in-scale':'');
-      return '<div class="'+cls+'" style="left:'+k.left+'%;width:'+bWidth+'%" data-midi="'+k.m+'" onmousedown="event.stopPropagation();Lab.playKey('+k.m+')" ontouchstart="event.preventDefault();event.stopPropagation();Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+'</div>';
+      return '<div class="'+cls+'" style="left:'+k.left+'%;width:'+bWidth+'%" data-midi="'+k.m+'" onpointerdown="event.stopPropagation();Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+'</div>';
     }).join('')
     +'</div></div>';
 }
@@ -707,7 +736,7 @@ function html(){
       +(st.mode==='chord'?'<div class="ctrl-row"><span class="ctrl-label">类型</span><div class="pill-group">'+Object.keys(CHORDS).map(k=>'<button class="pill '+(st.chord===k?'active':'')+'" onclick="Lab.set(\'chord\',\''+k+'\')">'+k+'</button>').join('')+'</div></div>':'')
       +(st.mode==='scale'?'<div class="ctrl-row"><span class="ctrl-label">音阶</span><div class="pill-group">'+Object.keys(SCALES).map(k=>'<button class="pill '+(st.scale===k?'active':'')+'" onclick="Lab.set(\'scale\',\''+k+'\')">'+k+'</button>').join('')+'</div></div>':'')
       +buildPiano()
-      +'<div class="formula-bar"><div><div class="formula-notes">'+(st.mode==='free'?(st.octs===1?'C4 – C5 单八度键盘':'C4 – B5 双八度键盘'):NOTES[st.root]+' '+(st.mode==='chord'?st.chord:st.scale)+'　|　'+noteNames)+'</div><p style="font-size:12px;margin-top:4px">'+activeDesc()+'</p></div>'
+      +'<div class="formula-bar"><div><div class="formula-notes">'+(st.mode==='free'?(st.octs===1?'C4 – C5 单八度键盘':'C4 – B5 双八度键盘'):NOTES[st.root]+' '+(st.mode==='chord'?st.chord:st.scale)+'　|　'+noteNames)+'</div><p style="font-size:12px;margin-top:4px">'+activeDesc()+'　<span id="lastNote" style="color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums"></span></p></div>'
       +(st.mode==='scale'?'<div style="display:flex;gap:8px"><button class="btn outline" onclick="Lab.playSelection(true)">上下行试听</button><button class="btn" onclick="Lab.playSelection(false)">上行试听</button></div>':st.mode==='chord'?'<div style="display:flex;gap:8px"><button class="btn outline" onclick="Lab.playSelection(true)">琶音试听</button><button class="btn" onclick="Lab.playSelection(false)">柱式试听</button></div>':'')
       +'</div></div>';
   }else if(st.tab==='prog'){
