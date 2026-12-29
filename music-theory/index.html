@@ -144,8 +144,8 @@ h1{font-size:26px}
 .pill{padding:6px 11px;border-radius:7px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
 .pill:hover{border-color:var(--ink);color:var(--ink)}
 .pill.active{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
-.piano-wrap{overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch}
-.piano{position:relative;display:flex;height:176px;min-width:540px;user-select:none;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.piano-wrap{padding:8px 0 4px;width:100%}
+.piano{position:relative;display:flex;width:100%;min-width:0;height:176px;user-select:none;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
 .wkey{position:relative;flex:1;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .08s ease}
 .wkey:last-child{border-right:0}
 .wkey:hover{background:#f5f5f5}
@@ -155,7 +155,7 @@ h1{font-size:26px}
 .wkey.playing{background:#0b0b0b!important;color:#fff!important}
 .wkey .dot{width:6px;height:6px;border-radius:50%;background:var(--ink);margin-bottom:6px;opacity:0;transition:opacity .12s}
 .wkey.in-scale .dot,.wkey.root .dot{opacity:1}
-.bkey{position:absolute;top:0;width:4.4%;height:108px;background:#141414;border:1px solid #000;border-top:0;border-radius:0 0 5px 5px;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;font-size:9px;color:rgba(255,255,255,.55);cursor:pointer;transition:background .08s ease,transform .06s ease}
+.bkey{position:absolute;top:0;height:62%;background:#141414;border:1px solid #000;border-top:0;border-radius:0 0 5px 5px;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;font-size:9px;color:rgba(255,255,255,.55);cursor:pointer;transition:background .08s ease,transform .06s ease}
 .bkey:hover{background:#2d2d2d}
 .bkey.in-scale{background:#2b2b2b;color:#fff}
 .bkey.in-scale .dot,.bkey.root .dot{opacity:1}
@@ -197,6 +197,11 @@ h1{font-size:26px}
 .prog-grid{grid-template-columns:repeat(2,1fr)}
 .harm-grid{grid-template-columns:repeat(2,1fr)}
 .ear-grid{grid-template-columns:1fr}
+.piano{height:152px}
+.wkey{font-size:10px;padding-bottom:8px}
+.bkey{font-size:8px;padding-bottom:6px}
+.piano.two-oct .wkey{font-size:9px}
+.piano.two-oct .bkey{font-size:0}
 }
 
 </style></head><body><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark"><b></b></div><div>未熟之先·音理<small>MUSIC THEORY LAB</small></div></div><nav class="nav" id="nav"></nav><div class="foot">现代音乐乐理训练<br>V1.0 · 本机学习记录<br>由基础走向音乐应用</div></aside><main class="main" id="app"></main></div><script>
@@ -458,7 +463,7 @@ function clickSound(high){
 
 let st={
   tab:'piano',
-  root:0, mode:'chord', scale:'大调', chord:'Maj7',
+  root:0, mode:'chord', scale:'大调', chord:'Maj7', octs:(window.innerWidth<=640?1:2),
   progIdx:0, progPlaying:false, progStep:-1, progBpm:92, progWave:'triangle',
   polyIdx:0, polyA:[1,1,1], polyB:[1,1], polyPlaying:false, polyBpm:96, polyNowA:-1, polyNowB:-1,
   earMode:'interval', earQ:null, earPick:null, earStreak:0,
@@ -639,12 +644,17 @@ function drawWave(){
 function buildPiano(){
   const whites=[],blacks=[];
   const blackPos={1:0,3:1,6:3,8:4,10:5};
+  let endMidi=st.octs===1?73:84;
+  let totalWhites=st.octs===1?8:14;
+  let bWidth=(100/totalWhites*0.62).toFixed(2);
   let wIdx=0;
-  for(let m=60;m<84;m++){
+  for(let m=60;m<endMidi;m++){
     let pc=m%12;
     if(pc in blackPos){
       let oct=Math.floor((m-60)/12);
-      blacks.push({m,pc,left:((oct*7+blackPos[pc]+0.68)/14*100).toFixed(2)});
+      let center=(oct*7+blackPos[pc]+1)/totalWhites*100;
+      let left=(center-Number(bWidth)/2).toFixed(2);
+      blacks.push({m,pc,left});
     }else{
       whites.push({m,pc,wIdx:wIdx++});
     }
@@ -652,14 +662,14 @@ function buildPiano(){
   let offs=activeOffsets();
   let set=new Set(offs.map(o=>(st.root+o)%12));
   let rootPc=st.mode==='free'?-1:st.root;
-  return '<div class="piano-wrap"><div class="piano">'
+  return '<div class="piano-wrap"><div class="piano'+(st.octs===2?' two-oct':'')+'">'
     +whites.map(k=>{
       let cls='wkey'+(k.pc===rootPc?' root':set.has(k.pc)?' in-scale':'');
       return '<div class="'+cls+'" data-midi="'+k.m+'" onmousedown="Lab.playKey('+k.m+')" ontouchstart="event.preventDefault();Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+(k.m===60?'4':k.m===72?'5':'')+'</div>';
     }).join('')
     +blacks.map(k=>{
       let cls='bkey'+(k.pc===rootPc?' root':set.has(k.pc)?' in-scale':'');
-      return '<div class="'+cls+'" style="left:'+k.left+'%" data-midi="'+k.m+'" onmousedown="event.stopPropagation();Lab.playKey('+k.m+')" ontouchstart="event.preventDefault();event.stopPropagation();Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+'</div>';
+      return '<div class="'+cls+'" style="left:'+k.left+'%;width:'+bWidth+'%" data-midi="'+k.m+'" onmousedown="event.stopPropagation();Lab.playKey('+k.m+')" ontouchstart="event.preventDefault();event.stopPropagation();Lab.playKey('+k.m+')"><span class="dot"></span>'+NOTES[k.pc]+'</div>';
     }).join('')
     +'</div></div>';
 }
@@ -673,12 +683,14 @@ function html(){
     out+='<div class="card">'
       +'<div class="ctrl-row"><span class="ctrl-label">模式</span><div class="pill-group">'
       +[['chord','和弦'],['scale','音阶'],['free','自由弹奏']].map(([k,n])=>'<button class="pill '+(st.mode===k?'active':'')+'" onclick="Lab.set(\'mode\',\''+k+'\')">'+n+'</button>').join('')
+      +'</div><div class="pill-group" style="margin-left:auto">'
+      +[[1,'单八度'],[2,'双八度']].map(([n,lbl])=>'<button class="pill '+(st.octs===n?'active':'')+'" onclick="Lab.set(\'octs\','+n+')">'+lbl+'</button>').join('')
       +'</div></div>'
       +(st.mode!=='free'?'<div class="ctrl-row"><span class="ctrl-label">根音</span><div class="pill-group">'+NOTES.map((n,i)=>'<button class="pill '+(st.root===i?'active':'')+'" onclick="Lab.set(\'root\','+i+')">'+n+'</button>').join('')+'</div></div>':'')
       +(st.mode==='chord'?'<div class="ctrl-row"><span class="ctrl-label">类型</span><div class="pill-group">'+Object.keys(CHORDS).map(k=>'<button class="pill '+(st.chord===k?'active':'')+'" onclick="Lab.set(\'chord\',\''+k+'\')">'+k+'</button>').join('')+'</div></div>':'')
       +(st.mode==='scale'?'<div class="ctrl-row"><span class="ctrl-label">音阶</span><div class="pill-group">'+Object.keys(SCALES).map(k=>'<button class="pill '+(st.scale===k?'active':'')+'" onclick="Lab.set(\'scale\',\''+k+'\')">'+k+'</button>').join('')+'</div></div>':'')
       +buildPiano()
-      +'<div class="formula-bar"><div><div class="formula-notes">'+(st.mode==='free'?'C4 – B5 双八度键盘':NOTES[st.root]+' '+(st.mode==='chord'?st.chord:st.scale)+'　|　'+noteNames)+'</div><p style="font-size:12px;margin-top:4px">'+activeDesc()+'</p></div>'
+      +'<div class="formula-bar"><div><div class="formula-notes">'+(st.mode==='free'?(st.octs===1?'C4 – C5 单八度键盘':'C4 – B5 双八度键盘'):NOTES[st.root]+' '+(st.mode==='chord'?st.chord:st.scale)+'　|　'+noteNames)+'</div><p style="font-size:12px;margin-top:4px">'+activeDesc()+'</p></div>'
       +(st.mode!=='free'?'<div style="display:flex;gap:8px"><button class="btn outline" onclick="Lab.playSelection(true)">琶音试听</button><button class="btn" onclick="Lab.playSelection(false)">柱式试听</button></div>':'')
       +'</div></div>';
   }else if(st.tab==='prog'){
