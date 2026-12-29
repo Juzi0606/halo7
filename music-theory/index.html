@@ -443,13 +443,18 @@ let ctx=null;
 function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
 const m2f=m=>440*Math.pow(2,(m-69)/12);
 
-function tone(midi,dur=0.75,type='triangle',vol=0.18,delay=0){
+function stopPlay(){
+  playTimers.forEach(t=>clearTimeout(t));playTimers=[];
+  playNodes.forEach(n=>{try{n.stop()}catch(e){}});playNodes=[];
+}
+function tone(midi,dur=0.75,type='triangle',vol=0.18,delay=0,track=false){
   let c=ac(),t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(m2f(midi),t);
   g.gain.setValueAtTime(0.0001,t);
   g.gain.exponentialRampToValueAtTime(vol,t+0.015);
   g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.03);
+  if(track)playNodes.push(o);
 }
 function clickSound(high){
   let c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();
@@ -469,9 +474,10 @@ let st={
   earMode:'interval', earQ:null, earPick:null, earStreak:0,
   harms:[1,0,0,0,0,0,0,0], harmPlaying:false
 };
-let timers=[],harmNodes=[];
+let timers=[],harmNodes=[],playNodes=[],playTimers=[];
 
 function stopAll(){
+  stopPlay();
   timers.forEach(t=>clearInterval(t));timers=[];
   st.progPlaying=false;st.progStep=-1;
   st.polyPlaying=false;st.polyNowA=-1;st.polyNowB=-1;
@@ -482,10 +488,10 @@ function stopHarm(){
   st.harmPlaying=false;
 }
 function flashKey(midi){
-  let el=document.querySelector('[data-midi="'+midi+'"]');
+  let el=document.querySelector('[data-midi="'+midi+'"]')||document.querySelector('[data-midi="'+(60+(midi%12))+'"]');
   if(!el)return;
   el.classList.add('playing');
-  setTimeout(()=>el.classList.remove('playing'),220);
+  setTimeout(()=>el.classList.remove('playing'),210);
 }
 function activeOffsets(){
   if(st.mode==='free')return [];
@@ -501,14 +507,25 @@ function playKey(midi){
   tone(midi,0.9,'triangle',0.2,0);
   flashKey(midi);
 }
-function playSelection(arp){
+function playSelection(alt){
   let offs=activeOffsets();if(!offs.length)return;
+  stopPlay();
   let base=60+st.root;
-  offs.forEach((o,i)=>{
-    let m=base+o,d=arp?i*0.16:0;
-    tone(m,arp?0.85:1.15,'triangle',0.15,d);
-    setTimeout(()=>flashKey(m),d*1000);
-  });
+  if(st.mode==='scale'){
+    let seq=[...offs,12];
+    if(alt)seq=[...seq,...offs.slice().reverse()];
+    seq.forEach((o,i)=>{
+      let m=base+o,d=i*0.21;
+      tone(m,0.42,'triangle',0.19,d,true);
+      playTimers.push(setTimeout(()=>flashKey(m),d*1000));
+    });
+  }else{
+    offs.forEach((o,i)=>{
+      let m=base+o,d=alt?i*0.16:0;
+      tone(m,alt?0.85:1.15,'triangle',0.15,d,true);
+      playTimers.push(setTimeout(()=>flashKey(m),d*1000));
+    });
+  }
 }
 
 function toggleProg(){
@@ -691,7 +708,7 @@ function html(){
       +(st.mode==='scale'?'<div class="ctrl-row"><span class="ctrl-label">音阶</span><div class="pill-group">'+Object.keys(SCALES).map(k=>'<button class="pill '+(st.scale===k?'active':'')+'" onclick="Lab.set(\'scale\',\''+k+'\')">'+k+'</button>').join('')+'</div></div>':'')
       +buildPiano()
       +'<div class="formula-bar"><div><div class="formula-notes">'+(st.mode==='free'?(st.octs===1?'C4 – C5 单八度键盘':'C4 – B5 双八度键盘'):NOTES[st.root]+' '+(st.mode==='chord'?st.chord:st.scale)+'　|　'+noteNames)+'</div><p style="font-size:12px;margin-top:4px">'+activeDesc()+'</p></div>'
-      +(st.mode!=='free'?'<div style="display:flex;gap:8px"><button class="btn outline" onclick="Lab.playSelection(true)">琶音试听</button><button class="btn" onclick="Lab.playSelection(false)">柱式试听</button></div>':'')
+      +(st.mode==='scale'?'<div style="display:flex;gap:8px"><button class="btn outline" onclick="Lab.playSelection(true)">上下行试听</button><button class="btn" onclick="Lab.playSelection(false)">上行试听</button></div>':st.mode==='chord'?'<div style="display:flex;gap:8px"><button class="btn outline" onclick="Lab.playSelection(true)">琶音试听</button><button class="btn" onclick="Lab.playSelection(false)">柱式试听</button></div>':'')
       +'</div></div>';
   }else if(st.tab==='prog'){
     let p=PROGS[st.progIdx];
@@ -747,7 +764,11 @@ function mount(){if(st.tab==='ear')drawWave()}
 return {
   html,mount,stopAll,playKey,playSelection,toggleProg,playProgSlot,setPolyPreset,togglePolyStep,togglePoly,newEar,playEar,pickEar,toggleHarm,playHarm,
   setTab(t){stopAll();st.tab=t;render()},
-  set(k,v){st[k]=v;render()},
+  set(k,v){
+    st[k]=v;render();
+    if(k==='root'){stopPlay();let m=60+v;tone(m,0.65,'triangle',0.2,0,true);flashKey(m)}
+    else if(k==='chord'||k==='scale'){playSelection(false)}
+  },
   setProg(i){let was=st.progPlaying;stopAll();st.progIdx=i;if(was)toggleProg();else render()},
   setBpm(which,v){
     v=Number(v);
