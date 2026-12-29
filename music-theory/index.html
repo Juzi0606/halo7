@@ -481,13 +481,17 @@ function tone(midi,dur=0.85,type='piano',vol=0.22,delay=0,track=false){
   if(c.state==='suspended')c.resume().then(fire);else fire();
 }
 function clickSound(high){
-  let c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();
-  o.type='sine';
-  o.frequency.setValueAtTime(high?1280:190,t);
-  o.frequency.exponentialRampToValueAtTime(high?640:68,t+0.06);
-  g.gain.setValueAtTime(high?0.18:0.28,t);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+0.08);
-  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.09);
+  let c=ac();
+  const fire=()=>{
+    let t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(high?1280:190,t);
+    o.frequency.exponentialRampToValueAtTime(high?640:68,t+0.06);
+    g.gain.setValueAtTime(high?0.22:0.32,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.08);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.09);
+  };
+  if(c.state==='suspended')c.resume().then(fire);else fire();
 }
 
 let st={
@@ -546,32 +550,42 @@ function playSelection(alt){
     seq.forEach((o,i)=>{
       let m=base+o,d=i*0.21;
       tone(m,0.42,'triangle',0.19,d,true);
-      playTimers.push(setTimeout(()=>flashKey(m),d*1000));
+      playTimers.push(setTimeout(()=>{flashKey(m);showNote(m)},d*1000));
     });
   }else{
     offs.forEach((o,i)=>{
       let m=base+o,d=alt?i*0.16:0;
       tone(m,alt?0.85:1.15,'triangle',0.15,d,true);
-      playTimers.push(setTimeout(()=>flashKey(m),d*1000));
+      playTimers.push(setTimeout(()=>{flashKey(m);showNote(m)},d*1000));
     });
   }
 }
 
-function toggleProg(){
-  if(st.progPlaying){stopAll();render();return}
-  stopAll();st.progPlaying=true;st.progStep=0;
+function syncProgUI(){
+  document.querySelectorAll('.prog-slot').forEach((el,idx)=>el.classList.toggle('active',st.progPlaying&&st.progStep===idx));
+}
+function startProgLoop(){
+  timers.forEach(t=>clearInterval(t));timers=[];
   const step=()=>{
-    let p=PROGS[st.progIdx],slot=p.slots[st.progStep];
-    slot.m.forEach((m,i)=>tone(m,60/st.progBpm*1.85,st.progWave,0.12,i*0.025));
-    render();
-    st.progStep=(st.progStep+1)%p.slots.length;
+    let p=PROGS[st.progIdx],idx=st.progStep,slot=p.slots[idx];
+    syncProgUI();
+    slot.m.forEach((m,i)=>tone(m,60/st.progBpm*1.85,st.progWave,0.12,i*0.025,true));
+    st.progStep=(idx+1)%p.slots.length;
   };
   step();
   timers.push(setInterval(step,Math.round(60000/st.progBpm*2)));
 }
+function toggleProg(){
+  if(st.progPlaying){stopAll();render();return}
+  stopAll();st.progPlaying=true;st.progStep=0;
+  render();
+  startProgLoop();
+}
 function playProgSlot(i){
   let slot=PROGS[st.progIdx].slots[i];
   slot.m.forEach((m,k)=>tone(m,1.1,st.progWave,0.14,k*0.025));
+  let els=document.querySelectorAll('.prog-slot');
+  if(els[i]&&!st.progPlaying){els[i].classList.add('active');setTimeout(()=>els[i]&&els[i].classList.remove('active'),320)}
 }
 
 function setPolyPreset(i){
@@ -585,9 +599,12 @@ function togglePolyStep(track,idx){
   else st.polyB[idx]=st.polyB[idx]?0:1;
   render();
 }
-function togglePoly(){
-  if(st.polyPlaying){stopAll();render();return}
-  stopAll();st.polyPlaying=true;
+function syncPolyUI(){
+  document.querySelectorAll('[data-poly-a]').forEach(el=>el.classList.toggle('now',Number(el.dataset.polyA)===st.polyNowA));
+  document.querySelectorAll('[data-poly-b]').forEach(el=>el.classList.toggle('now',Number(el.dataset.polyB)===st.polyNowB));
+}
+function startPolyLoop(){
+  timers.forEach(t=>clearInterval(t));timers=[];
   let lenA=st.polyA.length,lenB=st.polyB.length;
   let gcd=(a,b)=>b?gcd(b,a%b):a;
   let lcm=lenA*lenB/gcd(lenA,lenB);
@@ -597,11 +614,17 @@ function togglePoly(){
     let stepB=tick%(lcm/lenB)===0?(tick/(lcm/lenB))%lenB:-1;
     if(stepA!==-1){st.polyNowA=stepA;if(st.polyA[stepA])clickSound(true)}
     if(stepB!==-1){st.polyNowB=stepB;if(st.polyB[stepB])clickSound(false)}
-    render();
+    syncPolyUI();
     tick=(tick+1)%lcm;
   };
   run();
   timers.push(setInterval(run,Math.max(45,Math.round(cycleMs/lcm))));
+}
+function togglePoly(){
+  if(st.polyPlaying){stopAll();render();return}
+  stopAll();st.polyPlaying=true;
+  render();
+  startPolyLoop();
 }
 
 function newEar(){
@@ -630,7 +653,8 @@ function newEar(){
 }
 function playEar(){
   if(!st.earQ)return;
-  st.earQ.notes.forEach((m,i)=>tone(m,0.95,'triangle',0.15,st.earQ.arp?i*0.36:i*0.03));
+  stopPlay();
+  st.earQ.notes.forEach((m,i)=>tone(m,0.95,'piano',0.18,st.earQ.arp?i*0.36:i*0.03,true));
 }
 function pickEar(opt){
   if(!st.earQ||st.earPick)return;
@@ -648,18 +672,23 @@ function toggleHarm(i){
 function playHarm(keep){
   if(st.harmPlaying&&!keep){stopHarm();render();return}
   stopHarm();
-  let c=ac(),t=c.currentTime,base=220;
+  let c=ac(),base=220;
   let active=st.harms.map((v,i)=>v?i+1:0).filter(Boolean);
-  let master=c.createGain();master.gain.setValueAtTime(0.18/Math.sqrt(active.length),t);
-  master.connect(c.destination);
-  active.forEach(n=>{
-    let o=c.createOscillator(),g=c.createGain();
-    o.type='sine';o.frequency.setValueAtTime(base*n,t);
-    g.gain.setValueAtTime(1/Math.pow(n,0.65),t);
-    o.connect(g);g.connect(master);o.start(t);
-    harmNodes.push(o);
-  });
   st.harmPlaying=true;
+  const fire=()=>{
+    if(!st.harmPlaying)return;
+    let t=c.currentTime,master=c.createGain();
+    master.gain.setValueAtTime(0.18/Math.sqrt(active.length),t);
+    master.connect(c.destination);
+    active.forEach(n=>{
+      let o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(base*n,t);
+      g.gain.setValueAtTime(1/Math.pow(n,0.65),t);
+      o.connect(g);g.connect(master);o.start(t);
+      harmNodes.push(o);
+    });
+  };
+  if(c.state==='suspended')c.resume().then(fire);else fire();
   if(!keep)render();
 }
 function drawWave(){
@@ -745,10 +774,10 @@ function html(){
       +'<div class="ctrl-row"><span class="ctrl-label">套路</span><div class="pill-group">'
       +PROGS.map((x,i)=>'<button class="pill '+(st.progIdx===i?'active':'')+'" onclick="Lab.setProg('+i+')">'+x.name+' · '+x.desc+'</button>').join('')
       +'</div></div>'
-      +'<div class="prog-grid">'+p.slots.map((s,i)=>'<button class="prog-slot '+(st.progStep===((i+1)%p.slots.length)&&st.progPlaying?'active':'')+'" onclick="Lab.playProgSlot('+i+')"><span class="roman">'+s.r+'</span><span class="chord-name">'+s.n+'</span><span class="notes-sm">'+s.m.map(m=>NOTES[m%12]).join(' ')+'</span></button>').join('')+'</div>'
+      +'<div class="prog-grid">'+p.slots.map((s,i)=>'<button class="prog-slot '+(st.progStep===i&&st.progPlaying?'active':'')+'" onclick="Lab.playProgSlot('+i+')"><span class="roman">'+s.r+'</span><span class="chord-name">'+s.n+'</span><span class="notes-sm">'+s.m.map(m=>NOTES[m%12]).join(' ')+'</span></button>').join('')+'</div>'
       +'<p style="font-size:12px">点按任意小节可单独试听和弦，或启动循环感受功能和声的推进与解决。</p>'
       +'<div class="transport"><button class="btn" onclick="Lab.toggleProg()">'+(st.progPlaying?'■ 停止循环':'▶ 循环试听')+'</button>'
-      +'<label class="slider-wrap">速度 '+st.progBpm+' BPM<input type="range" min="60" max="140" value="'+st.progBpm+'" oninput="Lab.setBpm(\'prog\',this.value)"></label>'
+      +'<label class="slider-wrap">速度 <span id="progBpmVal">'+st.progBpm+'</span> BPM<input type="range" min="60" max="140" value="'+st.progBpm+'" oninput="Lab.setBpm(\'prog\',this.value,false)" onchange="Lab.setBpm(\'prog\',this.value,true)"></label>'
       +'<div class="pill-group">'+[['triangle','柔和电钢'],['sine','纯净正弦'],['sawtooth','复古合成']].map(([w,n])=>'<button class="pill '+(st.progWave===w?'active':'')+'" onclick="Lab.set(\'progWave\',\''+w+'\')">'+n+'</button>').join('')+'</div>'
       +'</div></div>';
   }else if(st.tab==='poly'){
@@ -757,14 +786,14 @@ function html(){
       +POLY_PRESETS.map((p,i)=>'<button class="pill '+(st.polyIdx===i?'active':'')+'" onclick="Lab.setPolyPreset('+i+')">'+p.name+'</button>').join('')
       +'</div></div>'
       +'<div class="poly-track"><div class="poly-label">高音 · '+st.polyA.length+'</div><div class="poly-steps" style="grid-template-columns:repeat('+st.polyA.length+',1fr)">'
-      +st.polyA.map((on,i)=>'<button class="step-btn '+(on?'on':'')+(st.polyNowA===i?' now':'')+'" onclick="Lab.togglePolyStep(\'a\','+i+')">'+(i+1)+'</button>').join('')
+      +st.polyA.map((on,i)=>'<button data-poly-a="'+i+'" class="step-btn '+(on?'on':'')+(st.polyNowA===i?' now':'')+'" onclick="Lab.togglePolyStep(\'a\','+i+')">'+(i+1)+'</button>').join('')
       +'</div></div>'
       +'<div class="poly-track"><div class="poly-label">低音 · '+st.polyB.length+'</div><div class="poly-steps" style="grid-template-columns:repeat('+st.polyB.length+',1fr)">'
-      +st.polyB.map((on,i)=>'<button class="step-btn '+(on?'on':'')+(st.polyNowB===i?' now':'')+'" onclick="Lab.togglePolyStep(\'b\','+i+')">'+(i+1)+'</button>').join('')
+      +st.polyB.map((on,i)=>'<button data-poly-b="'+i+'" class="step-btn '+(on?'on':'')+(st.polyNowB===i?' now':'')+'" onclick="Lab.togglePolyStep(\'b\','+i+')">'+(i+1)+'</button>').join('')
       +'</div></div>'
       +'<p style="font-size:12px;margin-top:12px">两条轨道在同样时长内分成不同等份，仅在每轮第 1 拍重合。点击任意格子可开关重音。</p>'
       +'<div class="transport"><button class="btn" onclick="Lab.togglePoly()">'+(st.polyPlaying?'■ 停止节拍':'▶ 开始律动')+'</button>'
-      +'<label class="slider-wrap">速度 '+st.polyBpm+' BPM<input type="range" min="50" max="150" value="'+st.polyBpm+'" oninput="Lab.setBpm(\'poly\',this.value)"></label>'
+      +'<label class="slider-wrap">速度 <span id="polyBpmVal">'+st.polyBpm+'</span> BPM<input type="range" min="50" max="150" value="'+st.polyBpm+'" oninput="Lab.setBpm(\'poly\',this.value,false)" onchange="Lab.setBpm(\'poly\',this.value,true)"></label>'
       +'</div></div>';
   }else{
     out+='<div class="card" style="margin-bottom:14px">'
@@ -794,17 +823,25 @@ return {
   html,mount,stopAll,playKey,playSelection,toggleProg,playProgSlot,setPolyPreset,togglePolyStep,togglePoly,newEar,playEar,pickEar,toggleHarm,playHarm,
   setTab(t){stopAll();st.tab=t;render()},
   set(k,v){
+    if(k==='mode')stopPlay();
     st[k]=v;render();
-    if(k==='root'){stopPlay();let m=60+v;tone(m,0.65,'triangle',0.2,0,true);flashKey(m)}
+    if(k==='root'){stopPlay();let m=60+v;tone(m,0.75,'piano',0.22,0,true);flashKey(m);showNote(m)}
     else if(k==='chord'||k==='scale'){playSelection(false)}
   },
-  setProg(i){let was=st.progPlaying;stopAll();st.progIdx=i;if(was)toggleProg();else render()},
-  setBpm(which,v){
+  setProg(i){let was=st.progPlaying;stopAll();st.progIdx=i;if(was){st.progPlaying=true;st.progStep=0;render();startProgLoop()}else render()},
+  setBpm(which,v,apply){
     v=Number(v);
-    if(which==='prog'){st.progBpm=v;if(st.progPlaying){toggleProg();toggleProg()}else render()}
-    else{st.polyBpm=v;if(st.polyPlaying){togglePoly();togglePoly()}else render()}
+    if(which==='prog'){
+      st.progBpm=v;
+      let el=document.getElementById('progBpmVal');if(el)el.textContent=v;
+      if(apply&&st.progPlaying)startProgLoop();
+    }else{
+      st.polyBpm=v;
+      let el=document.getElementById('polyBpmVal');if(el)el.textContent=v;
+      if(apply&&st.polyPlaying)startPolyLoop();
+    }
   },
-  setEarMode(m){st.earMode=m;st.earQ=null;st.earPick=null;render()},
+  setEarMode(m){stopPlay();st.earMode=m;st.earQ=null;st.earPick=null;render()},
   resetHarm(){st.harms=[1,0,0,0,0,0,0,0];if(st.harmPlaying)playHarm(true);render()}
 };
 })();
