@@ -114,27 +114,48 @@ p{color:var(--muted)}
 .ear-reveal{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--surface);border-left:3px solid var(--ink);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .ear-reveal strong{color:var(--ink)}
 .mobile-back{display:none}
+.mobile-top{display:none}
+.piano-wrap.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.action-pair{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:800px){
-.shell{display:block;padding:18px 14px 96px;max-width:600px}
+.shell{display:block;padding:16px 14px calc(104px + env(safe-area-inset-bottom));max-width:600px}
 .sidebar{position:static;height:auto;padding-right:0;border-right:0}
-.brand{margin-bottom:14px;font-size:18px}
-.mark{width:34px;height:34px}
-.back-link,.foot{display:none}
-.mobile-back{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.brand{margin-bottom:12px;font-size:17px}
+.mark{width:32px;height:32px}
+.back-link,.foot,.head-tools{display:none}
+.mobile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.mobile-back{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);padding:4px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:20;flex-direction:row;justify-content:space-around;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 8px max(10px,env(safe-area-inset-bottom));gap:4px}
-.nav button{flex:1;flex-direction:column;gap:3px;padding:7px 4px;font-size:11px;text-align:center;border-radius:8px}
+.nav button{flex:1;flex-direction:column;gap:3px;padding:7px 4px;font-size:11px;text-align:center;border-radius:8px;min-height:48px;justify-content:center}
 .nav i{font-size:18px}
-header{padding-bottom:14px;margin-bottom:18px;align-items:flex-start;flex-direction:column}
-h1{font-size:24px}
-.card{padding:16px}
-.prog-grid{grid-template-columns:repeat(2,1fr)}
-.harm-grid{grid-template-columns:repeat(2,1fr)}
+header{padding-bottom:12px;margin-bottom:16px;align-items:flex-start;flex-direction:column;gap:6px}
+h1{font-size:23px;margin-bottom:2px}
+header p{font-size:13px}
+.card{padding:15px}
+.ctrl-row{gap:6px;margin-bottom:11px}
+.ctrl-label{min-width:100%;margin-bottom:1px;font-size:10.5px}
+.pill-group{margin-left:0!important;gap:5px}
+.pill{padding:7px 11px;min-height:34px;font-size:12px}
+.prog-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.prog-slot{padding:13px 8px}
+.harm-grid{grid-template-columns:repeat(2,1fr);gap:7px}
 .ear-grid{grid-template-columns:1fr}
-.piano{height:158px}
-.wkey{font-size:10px;padding-bottom:8px}
-.bkey{font-size:8px;padding-bottom:6px}
-.piano.two-oct .wkey{font-size:8.5px}
-.piano.two-oct .bkey{font-size:0}
+.piano{height:164px}
+.piano-wrap.scroll-x .piano.two-oct{min-width:560px}
+.wkey{font-size:10.5px;padding-bottom:8px}
+.bkey{font-size:8.5px;padding-bottom:6px}
+.readout{flex-direction:column;align-items:flex-start;gap:4px;font-size:11.5px;padding:9px 12px}
+.formula-bar{flex-direction:column;align-items:stretch;gap:12px}
+.action-pair{width:100%}
+.action-pair .btn{flex:1;min-height:42px}
+.transport{flex-direction:column;align-items:stretch;gap:10px}
+.transport .btn{width:100%;min-height:42px}
+.slider-wrap{width:100%;justify-content:space-between}
+.slider-wrap input[type=range]{flex:1;min-width:140px;height:30px}
+.poly-track{flex-direction:column;align-items:stretch;gap:6px;margin:12px 0}
+.poly-label{width:auto;font-size:12px}
+.poly-steps{gap:4px}
+.step-btn{height:42px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -294,15 +315,17 @@ const SoundLab = (() => {
       comp.connect(ctx.destination);
       masterBus = gain;
     }
-    if (ctx.state === 'suspended') {
-      ctx.resume();
+    if (ctx.state !== 'running') {
+      ctx.resume().catch(() => {});
     }
     return ctx;
   }
 
-  // Unlock iOS/mobile Safari audio synchronously on first gesture
+  // Unlock iOS/WeChat audio reliably on touch/click/key gestures and recover from iOS 'interrupted' state
   function unlockAudio() {
     const c = ac();
+    if (c.state === 'running') return;
+    c.resume().catch(() => {});
     try {
       const buf = c.createBuffer(1, 1, c.sampleRate);
       const src = c.createBufferSource();
@@ -311,8 +334,9 @@ const SoundLab = (() => {
       src.start(0);
     } catch (e) {}
   }
-  window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-  window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
+  ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev => {
+    window.addEventListener(ev, unlockAudio, { passive: true });
+  });
 
   const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
   const noteName = m => NOTES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
@@ -422,7 +446,7 @@ const SoundLab = (() => {
   function tone(midi, dur = 0.9, timbre = 'piano', vol = 0.24, delay = 0, track = false) {
     const c = ac();
     const fire = () => toneAt(midi, c.currentTime + delay, dur, timbre, vol, track);
-    if (c.state === 'suspended') c.resume().then(fire);
+    if (c.state !== 'running') c.resume().then(fire);
     else fire();
   }
 
@@ -515,9 +539,15 @@ const SoundLab = (() => {
       o.start(t);
       refNode = o; refGain = g;
     };
-    if (c.state === 'suspended') c.resume().then(fire);
+    if (c.state !== 'running') c.resume().then(fire);
     else fire();
-    render();
+    let resizeT = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => { if (st.tab === 'ear') drawWave(); }, 120);
+  });
+
+  render();
   }
 
   function stopHarm() {
@@ -631,7 +661,7 @@ const SoundLab = (() => {
     const rootMidi = st.mode === 'free' ? -1 : st.octBase + st.root;
     const outOfRange = activeMidis().filter(m => m > endMidi);
 
-    return '<div class="piano-wrap"><div class="piano' + (st.octs === 2 ? ' two-oct' : '') + '">'
+    return '<div class="piano-wrap' + (st.octs === 2 ? ' scroll-x' : '') + '"><div class="piano' + (st.octs === 2 ? ' two-oct' : '') + '">'
       + whites.map(k => {
         const cls = 'wkey' + (k.m === rootMidi ? ' root' : exactMidis.has(k.m) ? ' in-scale' : '');
         const label = NOTES[k.pc] + (k.pc === 0 ? (Math.floor(k.m / 12) - 1) : '');
@@ -697,7 +727,7 @@ const SoundLab = (() => {
     st.progPlaying = true;
     st.progStep = 0;
     render();
-    if (c.state === 'suspended') c.resume().then(() => { if (st.progPlaying) startProgLoop(); });
+    if (c.state !== 'running') c.resume().then(() => { if (st.progPlaying) startProgLoop(); });
     else startProgLoop();
   }
 
@@ -764,7 +794,7 @@ const SoundLab = (() => {
     const c = ac();
     st.polyPlaying = true;
     render();
-    if (c.state === 'suspended') c.resume().then(() => { if (st.polyPlaying) startPolyLoop(); });
+    if (c.state !== 'running') c.resume().then(() => { if (st.polyPlaying) startPolyLoop(); });
     else startPolyLoop();
   }
 
@@ -864,7 +894,7 @@ const SoundLab = (() => {
         harmNodes.push(o);
       });
     };
-    if (c.state === 'suspended') c.resume().then(fire);
+    if (c.state !== 'running') c.resume().then(fire);
     else fire();
     if (!keep) render();
   }
@@ -911,7 +941,7 @@ const SoundLab = (() => {
     ).join('');
 
     const cur = TABS.find(t => t[0] === st.tab);
-    let body = '<a class="mobile-back" href="../">← 返回 未熟之先·音理</a>'
+    let body = '<div class="mobile-top"><a class="mobile-back" href="../">← 返回 未熟之先·音理</a><button class="ref-btn ' + (st.refPlaying ? 'playing' : '') + '" onclick="SoundLab.toggleRefA4()">' + (st.refPlaying ? '■ 停止 440Hz' : '♪ A4 440Hz') + '</button></div>'
       + '<header><div><h1>' + cur[3] + '</h1><p>' + cur[4] + '</p></div>'
       + '<div class="head-tools"><button class="ref-btn ' + (st.refPlaying ? 'playing' : '') + '" onclick="SoundLab.toggleRefA4()">' + (st.refPlaying ? '■ 停止 A4 440Hz' : '♪ 标准音 A4 440Hz') + '</button></div></header>';
 
@@ -925,33 +955,33 @@ const SoundLab = (() => {
         + '</div><div class="pill-group" style="margin-left:auto">'
         + [[1,'单八度'],[2,'双八度']].map(([n,lbl]) => '<button class="pill ' + (st.octs === n ? 'active' : '') + '" onclick="SoundLab.set(\'octs\',' + n + ')">' + lbl + '</button>').join('')
         + '</div></div>'
-        + '<div class="ctrl-row"><span class="ctrl-label">音区</span><div class="pill-group">'
-        + [[48,'C3 低音'],[60,'C4 中央'],[72,'C5 高音']].map(([b,lbl]) => '<button class="pill ' + (st.octBase === b ? 'active' : '') + '" onclick="SoundLab.set(\'octBase\',' + b + ')">' + lbl + '</button>').join('')
-        + '</div><div class="pill-group" style="margin-left:auto">'
-        + TIMBRES.map(([k,lbl]) => '<button class="pill ' + (st.timbre === k ? 'active' : '') + '" onclick="SoundLab.set(\'timbre\',\'' + k + '\')">' + lbl + '</button>').join('')
-        + '</div></div>'
-        + (st.mode !== 'free' ? '<div class="ctrl-row"><span class="ctrl-label">根音</span><div class="pill-group">' + NOTES.map((n, i) => '<button class="pill ' + (st.root === i ? 'active' : '') + '" onclick="SoundLab.set(\'root\',' + i + ')">' + n + '</button>').join('') + '</div></div>' : '')
-        + (st.mode === 'chord' ? '<div class="ctrl-row"><span class="ctrl-label">和弦</span><div class="pill-group">' + Object.keys(CHORDS).map(k => '<button class="pill ' + (st.chord === k ? 'active' : '') + '" onclick="SoundLab.set(\'chord\',\'' + k + '\')">' + k + '</button>').join('') + '</div></div>' : '')
-        + (st.mode === 'scale' ? '<div class="ctrl-row"><span class="ctrl-label">音阶</span><div class="pill-group">' + Object.keys(SCALES).map(k => '<button class="pill ' + (st.scale === k ? 'active' : '') + '" onclick="SoundLab.set(\'scale\',\'' + k + '\')">' + k + '</button>').join('') + '</div></div>' : '')
         + buildPiano()
         + '<div class="readout"><span>键盘范围：' + noteName(startM) + ' – ' + noteName(endM) + '</span><strong id="lastNote">' + st.lastNoteText + '</strong></div>'
-        + '<div class="formula-bar"><div><div class="formula-notes">'
+        + '<div class="formula-bar" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)"><div><div class="formula-notes">'
         + (st.mode === 'free' ? (noteName(startM) + ' – ' + noteName(endM) + ' 自由键盘') : (NOTES[st.root] + ' ' + (st.mode === 'chord' ? st.chord : st.scale) + '　|　' + noteNames))
         + '</div><p style="font-size:12px;margin-top:4px">' + activeDesc() + '</p></div>'
         + (st.mode === 'scale'
-          ? '<div style="display:flex;gap:8px"><button class="btn outline" onclick="SoundLab.playSelection(true)">上下行试听</button><button class="btn" onclick="SoundLab.playSelection(false)">上行试听</button></div>'
+          ? '<div class="action-pair"><button class="btn outline" onclick="SoundLab.playSelection(true)">上下行试听</button><button class="btn" onclick="SoundLab.playSelection(false)">上行试听</button></div>'
           : st.mode === 'chord'
-          ? '<div style="display:flex;gap:8px"><button class="btn outline" onclick="SoundLab.playSelection(true)">琶音试听</button><button class="btn" onclick="SoundLab.playSelection(false)">柱式试听</button></div>'
+          ? '<div class="action-pair"><button class="btn outline" onclick="SoundLab.playSelection(true)">琶音试听</button><button class="btn" onclick="SoundLab.playSelection(false)">柱式试听</button></div>'
           : '')
-        + '</div></div>';
+        + '</div>'
+        + (st.mode !== 'free' ? '<div class="ctrl-row"><span class="ctrl-label">根音</span><div class="pill-group">' + NOTES.map((n, i) => '<button class="pill ' + (st.root === i ? 'active' : '') + '" onclick="SoundLab.set(\'root\',' + i + ')">' + n + '</button>').join('') + '</div></div>' : '')
+        + (st.mode === 'chord' ? '<div class="ctrl-row"><span class="ctrl-label">和弦</span><div class="pill-group">' + Object.keys(CHORDS).map(k => '<button class="pill ' + (st.chord === k ? 'active' : '') + '" onclick="SoundLab.set(\'chord\',\'' + k + '\')">' + k + '</button>').join('') + '</div></div>' : '')
+        + (st.mode === 'scale' ? '<div class="ctrl-row"><span class="ctrl-label">音阶</span><div class="pill-group">' + Object.keys(SCALES).map(k => '<button class="pill ' + (st.scale === k ? 'active' : '') + '" onclick="SoundLab.set(\'scale\',\'' + k + '\')">' + k + '</button>').join('') + '</div></div>' : '')
+        + '<div class="ctrl-row" style="margin-bottom:0"><span class="ctrl-label">音区与音色</span><div class="pill-group">'
+        + [[48,'C3 低音'],[60,'C4 中央'],[72,'C5 高音']].map(([b,lbl]) => '<button class="pill ' + (st.octBase === b ? 'active' : '') + '" onclick="SoundLab.set(\'octBase\',' + b + ')">' + lbl + '</button>').join('')
+        + '</div><div class="pill-group" style="margin-left:auto">'
+        + TIMBRES.map(([k,lbl]) => '<button class="pill ' + (st.timbre === k ? 'active' : '') + '" onclick="SoundLab.set(\'timbre\',\'' + k + '\')">' + lbl + '</button>').join('')
+        + '</div></div></div>';
     } else if (st.tab === 'prog') {
       const p = PROGS[st.progIdx];
       body += '<div class="card">'
         + '<div class="ctrl-row"><span class="ctrl-label">套路</span><div class="pill-group">'
         + PROGS.map((x, i) => '<button class="pill ' + (st.progIdx === i ? 'active' : '') + '" onclick="SoundLab.setProg(' + i + ')">' + x.name + ' · ' + x.desc + '</button>').join('')
         + '</div></div>'
-        + '<div class="ctrl-row"><span class="ctrl-label">调性</span><div class="pill-group">'
-        + NOTES.map((n, i) => '<button class="pill ' + (st.progKey === i ? 'active' : '') + '" onclick="SoundLab.setProgKey(' + i + ')">' + n + ' 大调</button>').join('')
+        + '<div class="ctrl-row"><span class="ctrl-label">调性（大调）</span><div class="pill-group">'
+        + NOTES.map((n, i) => '<button class="pill ' + (st.progKey === i ? 'active' : '') + '" onclick="SoundLab.setProgKey(' + i + ')">' + n + '</button>').join('')
         + '</div></div>'
         + '<div class="prog-grid">' + p.slots.map((s, i) => {
           const ts = transposedSlot(s);
